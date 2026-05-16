@@ -14,6 +14,7 @@ const routes = [
     '/about',
     '/products',
     '/red-chilli',
+    '/mango',
     '/certifications',
     '/career',
     '/blog',

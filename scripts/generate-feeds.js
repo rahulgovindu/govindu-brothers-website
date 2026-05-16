@@ -17,6 +17,7 @@ const staticRoutes = [
     ['/', 'daily', '1.0'],
     ['/products', 'weekly', '0.9'],
     ['/red-chilli', 'weekly', '0.9'],
+    ['/mango', 'weekly', '0.9'],
     ['/about', 'monthly', '0.8'],
     ['/certifications', 'monthly', '0.7'],
     ['/contact', 'monthly', '0.8'],

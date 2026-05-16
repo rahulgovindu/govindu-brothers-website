@@ -134,10 +134,15 @@ v2 addresses all of the above (see §7).
 - `public/sitemap.xml`: regenerated with all routes + blog posts; **generated
   automatically at build time** by `scripts/generate-feeds.js`.
 - `public/rss.xml`: new RSS 2.0 feed for the blog, also build-generated.
+- New `/mango` landing page (`Mango.jsx`) — keyword-targeted to "Alphonso mango
+  exporter India", with variety cards, spec/packaging tables, FAQ, and
+  `Product` + `BreadcrumbList` + `FAQPage` structured data. Added to the nav,
+  sitemap and prerender route list.
 
 ## 6. Recommended next (not in this PR, needs content/design)
-- New `/mango` landing page mirroring `/red-chilli`.
-- Sticky "Get a Quote" header CTA + Home social-proof strip.
+- Photography for the Banginapalli and Totapuri mango varieties (the `/mango`
+  page currently uses an icon placeholder for the two without photos).
+- Home social-proof strip (countries served + testimonials).
 - Buyer testimonials and a "countries served" visual.
 - Image `srcset`/responsive sizes + `width`/`height` to lock CLS.
 - Google Search Console + Bing Webmaster verification; submit the new sitemap.

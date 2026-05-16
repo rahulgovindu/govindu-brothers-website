@@ -18,6 +18,7 @@ const Career = lazy(() => import('./components/Career'))
 const Blog = lazy(() => import('./components/Blog'))
 const PrivacyPolicy = lazy(() => import('./components/PrivacyPolicy'))
 const RedChilli = lazy(() => import('./components/RedChilli'))
+const Mango = lazy(() => import('./components/Mango'))
 const NotFound = lazy(() => import('./components/NotFound'))
 const TermsOfService = lazy(() => import('./components/TermsOfService'))
 const BlogPost = lazy(() => import('./components/BlogPost'))
@@ -48,6 +49,7 @@ function App() {
               <Route path="/contact" element={<Contact />} />
               <Route path="/products" element={<Products />} />
               <Route path="/red-chilli" element={<RedChilli />} />
+              <Route path="/mango" element={<Mango />} />
               <Route path="/certifications" element={<Certifications />} />
               <Route path="/career" element={<Career />} />
               <Route path="/blog" element={<Blog />} />
