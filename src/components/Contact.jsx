@@ -15,11 +15,13 @@ const Contact = () => {
     country: '',
     phone: '',
     subject: '',
-    message: ''
+    message: '',
+    company_website: '' // honeypot — must stay empty for real users
   })
 
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitStatus, setSubmitStatus] = useState(null) // 'success', 'error', or null
+  const loadedAtRef = React.useRef(Date.now())
 
   const handleInputChange = (e) => {
     const { name, value } = e.target
@@ -42,13 +44,16 @@ const Contact = () => {
     setSubmitStatus(null)
 
     try {
-      // Send form data to PHP backend
+      // Send form data to PHP backend (with spam-trap metadata)
       const response = await fetch('/contact_form_handler.php', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(formData)
+        body: JSON.stringify({
+          ...formData,
+          form_loaded_seconds: Math.round((Date.now() - loadedAtRef.current) / 1000)
+        })
       })
 
       const result = await response.json()
@@ -62,7 +67,8 @@ const Contact = () => {
           country: '',
           phone: '',
           subject: '',
-          message: ''
+          message: '',
+          company_website: ''
         })
       } else {
         setSubmitStatus('error')
@@ -110,8 +116,21 @@ const Contact = () => {
     }
   ]
 
-  // Handle hash scrolling
+  // Prefill the form from query params (e.g. a "Request a Quote" click on a
+  // product card) and scroll to the enquiry section when linked with #enquiry.
   React.useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const product = params.get('product');
+    const subjectParam = params.get('subject');
+    if (product || subjectParam) {
+      setFormData(prev => ({
+        ...prev,
+        subject: subjectParam && subjects.includes(subjectParam) ? subjectParam : prev.subject,
+        message: product
+          ? `I would like to request an export quote for: ${product}.\n\nQuantity required:\nDestination country/port:\nPackaging preference:\nAdditional details:`
+          : prev.message,
+      }));
+    }
     if (window.location.hash === '#enquiry') {
       const element = document.getElementById('enquiry');
       if (element) {
@@ -334,6 +353,17 @@ const Contact = () => {
                 )}
 
                 <form onSubmit={handleSubmit} className="space-y-6">
+                  {/* Honeypot — hidden from users; bots tend to fill it */}
+                  <input
+                    type="text"
+                    name="company_website"
+                    value={formData.company_website}
+                    onChange={handleInputChange}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    className="hidden"
+                  />
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-2">
                       <Label htmlFor="name" className="flex items-center gap-2">

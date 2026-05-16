@@ -1,10 +1,12 @@
 import React, { Suspense, lazy } from 'react'
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import { Helmet } from 'react-helmet-async'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import './App.css'
 import WhatsAppButton from './components/WhatsAppButton';
 import ScrollToTopButton from './components/ScrollToTopButton';
+import { organizationSchema, websiteSchema, localBusinessSchema } from './utils/schemas';
 
 // Lazy load components
 const Home = lazy(() => import('./components/Home'))
@@ -30,6 +32,12 @@ const LoadingSpinner = () => (
 function App() {
   return (
     <Router>
+      <Helmet>
+        {/* Site-wide structured data — present on every page */}
+        <script type="application/ld+json">{JSON.stringify(organizationSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(websiteSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(localBusinessSchema)}</script>
+      </Helmet>
       <div className="flex flex-col min-h-screen">
         <Header />
         <main className="flex-grow pt-20">
