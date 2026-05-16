@@ -1,0 +1,575 @@
+{
+  "categories": [
+    {
+      "id": "fruits",
+      "label": "Fresh Fruits",
+      "heading": "Fresh Fruits",
+      "blurb": "Premium quality fresh fruits sourced from the best orchards across India, packed with natural goodness and exported to global markets.",
+      "products": [
+        {
+          "id": "alphonso-mango",
+          "name": "Alphonso Mango",
+          "image": "alphonso_mango.jpg",
+          "description": "Premium quality Alphonso mangoes with rich aroma and vibrant color",
+          "specifications": {
+            "Scientific Name": "Mangifera indica",
+            "Variety": "Alphonso",
+            "Origin": "Maharashtra, India",
+            "Season": "April - June",
+            "Size": "200-350 grams per fruit",
+            "Color": "Golden yellow with red blush",
+            "Taste": "Sweet with rich aroma",
+            "Shelf Life": "7-10 days at room temperature",
+            "Packaging": "3-5 kg corrugated boxes",
+            "Export Markets": "UAE, USA, UK, Europe"
+          }
+        },
+        {
+          "id": "kesar-mango",
+          "name": "Kesar Mango",
+          "image": "kesar_mango.jpg",
+          "description": "Queen of Mangoes with perfect balance of sweetness and tanginess",
+          "specifications": {
+            "Scientific Name": "Mangifera indica",
+            "Variety": "Kesar",
+            "Origin": "Gujarat, India",
+            "Season": "May - July",
+            "Size": "150-300 grams per fruit",
+            "Color": "Saffron colored with green tinge",
+            "Taste": "Sweet with distinct flavor",
+            "Shelf Life": "8-12 days at room temperature",
+            "Packaging": "3-5 kg corrugated boxes",
+            "Export Markets": "Middle East, Europe, North America"
+          }
+        },
+        {
+          "id": "grapes",
+          "name": "Fresh Grapes",
+          "image": "grapes.jpg",
+          "description": "High-quality grapes in green, red, and black varieties",
+          "specifications": {
+            "Scientific Name": "Vitis vinifera",
+            "Varieties": "Thompson Seedless, Red Globe, Black Beauty",
+            "Origin": "Maharashtra, Karnataka",
+            "Season": "December - April",
+            "Size": "12-18 mm diameter",
+            "Brix Level": "16-20°",
+            "Packaging": "4.5 kg telescopic boxes",
+            "Shelf Life": "30-45 days under cold storage",
+            "Export Markets": "Europe, Middle East, Southeast Asia"
+          }
+        },
+        {
+          "id": "pomegranate",
+          "name": "Pomegranate",
+          "image": "pomegranate.jpg",
+          "description": "Fresh pomegranates rich in antioxidants and nutrients",
+          "specifications": {
+            "Scientific Name": "Punica granatum",
+            "Variety": "Bhagwa, Arakta",
+            "Origin": "Maharashtra, Karnataka",
+            "Season": "October - February",
+            "Size": "250-400 grams per fruit",
+            "Color": "Deep red with glossy skin",
+            "Taste": "Sweet-tart with juicy arils",
+            "Shelf Life": "2-3 months under cold storage",
+            "Packaging": "4-5 kg corrugated boxes",
+            "Export Markets": "Europe, Middle East, Russia"
+          }
+        },
+        {
+          "id": "coconut",
+          "name": "Coconut",
+          "image": "coconut.jpg",
+          "description": "Semi-husked coconuts harvested at perfect maturity",
+          "specifications": {
+            "Scientific Name": "Cocos nucifera",
+            "Type": "Semi-husked",
+            "Origin": "Tamil Nadu, Kerala",
+            "Season": "Year-round",
+            "Size": "1.5-2.5 kg per coconut",
+            "Water Content": "200-400 ml per coconut",
+            "Shelf Life": "45-60 days",
+            "Packaging": "Mesh bags or loose packing",
+            "Export Markets": "Middle East, Europe, USA"
+          }
+        },
+        {
+          "id": "cavendish-banana",
+          "name": "Cavendish Banana",
+          "image": "cavendish_banana.jpg",
+          "description": "Premium G9 variety bananas from South India plantations",
+          "specifications": {
+            "Scientific Name": "Musa acuminata",
+            "Variety": "Grand Naine (G9)",
+            "Origin": "Tamil Nadu, Andhra Pradesh",
+            "Season": "Year-round",
+            "Size": "15-25 cm length",
+            "Weight": "120-200 grams per fruit",
+            "Color": "Green to yellow",
+            "Packaging": "13.5 kg telescopic boxes",
+            "Shelf Life": "15-25 days",
+            "Export Markets": "Middle East, Europe, Far East"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vegetables",
+      "label": "Fresh Vegetables",
+      "heading": "Fresh Vegetables",
+      "blurb": "Farm-fresh vegetables harvested at peak ripeness, ensuring maximum nutrition and flavor for international markets.",
+      "products": [
+        {
+          "id": "elephant-foot-yam",
+          "name": "Elephant Foot Yam / Suran",
+          "image": "elephant_foot_yam.webp",
+          "description": "Fresh elephant foot yam with high nutritional value",
+          "specifications": {
+            "Scientific Name": "Amorphophallus paeoniifolius",
+            "Common Names": "Suran, Jimikand, Elephant Yam",
+            "Origin": "Maharashtra, Gujarat",
+            "Season": "October - March",
+            "Size": "2-10 kg per tuber",
+            "Color": "Brown exterior, white interior",
+            "Moisture Content": "70-80%",
+            "Shelf Life": "2-3 months in cool storage",
+            "Packaging": "Jute bags or PP bags",
+            "Export Markets": "Middle East, Southeast Asia"
+          }
+        },
+        {
+          "id": "drumstick",
+          "name": "Drumstick",
+          "image": "drumstick_vegetable.jpg",
+          "description": "Fresh drumstick pods rich in vitamins and minerals",
+          "specifications": {
+            "Scientific Name": "Moringa oleifera",
+            "Common Names": "Moringa, Sahjan",
+            "Origin": "Tamil Nadu, Andhra Pradesh",
+            "Season": "Year-round",
+            "Size": "30-45 cm length",
+            "Color": "Green",
+            "Packaging": "5-10 kg corrugated boxes",
+            "Shelf Life": "7-10 days under refrigeration",
+            "Export Markets": "Middle East, Europe, USA"
+          }
+        },
+        {
+          "id": "garlic",
+          "name": "Garlic",
+          "image": "garlic.jpg",
+          "description": "Premium quality garlic with strong aroma and flavor",
+          "specifications": {
+            "Scientific Name": "Allium sativum",
+            "Variety": "G-1, G-50, G-282",
+            "Origin": "Gujarat, Madhya Pradesh",
+            "Season": "March - June",
+            "Size": "4-6 cm diameter",
+            "Color": "White to off-white",
+            "Packaging": "10-20 kg mesh bags",
+            "Shelf Life": "6-8 months in proper storage",
+            "Export Markets": "Middle East, Europe, Southeast Asia"
+          }
+        },
+        {
+          "id": "ginger",
+          "name": "Ginger",
+          "image": "ginger.webp",
+          "description": "Fresh ginger with high oil content and pungency",
+          "specifications": {
+            "Scientific Name": "Zingiber officinale",
+            "Type": "Fresh, Dried",
+            "Origin": "Kerala, Karnataka",
+            "Season": "November - March",
+            "Oil Content": "1.5-2.5%",
+            "Moisture": "80-85%",
+            "Packaging": "25-30 kg jute bags",
+            "Shelf Life": "3-4 months in cool storage",
+            "Export Markets": "Europe, Middle East, USA"
+          }
+        },
+        {
+          "id": "lemon",
+          "name": "Lemon",
+          "image": "lemon.jpg",
+          "description": "Fresh lemons with high citric acid content",
+          "specifications": {
+            "Scientific Name": "Citrus limon",
+            "Variety": "Kagzi, Eureka",
+            "Origin": "Maharashtra, Gujarat",
+            "Season": "Year-round",
+            "Size": "40-60 mm diameter",
+            "Acidity": "6-8%",
+            "Packaging": "4-5 kg corrugated boxes",
+            "Shelf Life": "30-45 days under cold storage",
+            "Export Markets": "Middle East, Europe, Bangladesh"
+          }
+        },
+        {
+          "id": "tomato",
+          "name": "Tomato",
+          "image": "tomato.jpg",
+          "description": "Fresh tomatoes with excellent taste and color",
+          "specifications": {
+            "Scientific Name": "Solanum lycopersicum",
+            "Variety": "Hybrid varieties",
+            "Origin": "Maharashtra, Karnataka",
+            "Season": "October - March",
+            "Size": "60-80 mm diameter",
+            "Color": "Red to deep red",
+            "TSS": "4-6°Brix",
+            "Packaging": "5-10 kg corrugated boxes",
+            "Shelf Life": "15-20 days under refrigeration",
+            "Export Markets": "Middle East, Southeast Asia"
+          }
+        },
+        {
+          "id": "green-chilli",
+          "name": "Green Chilli",
+          "image": "green_chilli.jpg",
+          "description": "Fresh green chillies with moderate to high pungency",
+          "specifications": {
+            "Scientific Name": "Capsicum annuum",
+            "Variety": "G4, Bullet, Long",
+            "Origin": "Andhra Pradesh, Maharashtra",
+            "Season": "Year-round",
+            "Size": "8-15 cm length",
+            "Pungency": "30,000-50,000 SHU",
+            "Packaging": "5-10 kg corrugated boxes",
+            "Shelf Life": "10-15 days under refrigeration",
+            "Export Markets": "Middle East, UK, USA"
+          }
+        },
+        {
+          "id": "potato",
+          "name": "Potatoes",
+          "image": "potato.webp",
+          "description": "High-quality potatoes with excellent cooking properties",
+          "specifications": {
+            "Scientific Name": "Solanum tuberosum",
+            "Variety": "Jyoti, Chipsona, Atlantic",
+            "Origin": "Punjab, Uttar Pradesh, West Bengal",
+            "Season": "December - April",
+            "Size": "40-80 mm diameter",
+            "Dry Matter": "18-22%",
+            "Color": "Light yellow to cream",
+            "Packaging": "25-50 kg jute/PP bags",
+            "Shelf Life": "3-6 months in proper storage",
+            "Export Markets": "Middle East, Southeast Asia, Europe"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rice",
+      "label": "Rice",
+      "heading": "Premium Rice",
+      "blurb": "High-quality rice varieties including aromatic Basmati and nutritious non-Basmati rice, processed to international standards.",
+      "products": [
+        {
+          "id": "basmati-rice",
+          "name": "Basmati Rice",
+          "image": "basmati_rice.webp",
+          "description": "Premium long-grain aromatic rice with distinctive fragrance",
+          "specifications": {
+            "Scientific Name": "Oryza sativa",
+            "Variety": "Pusa Basmati 1121, 1509, Traditional",
+            "Origin": "Punjab, Haryana, Uttar Pradesh",
+            "Grain Length": "6.61-7.5 mm",
+            "Aroma": "Distinctive basmati fragrance",
+            "Moisture": "Max 14%",
+            "Broken Grains": "Max 5%",
+            "Packaging": "25-50 kg PP bags",
+            "Shelf Life": "2-3 years",
+            "Export Markets": "Middle East, Europe, USA"
+          }
+        },
+        {
+          "id": "non-basmati-rice",
+          "name": "Non-Basmati Rice",
+          "image": "non_basmati_rice.jpg",
+          "description": "High-quality non-basmati rice varieties for daily consumption",
+          "specifications": {
+            "Scientific Name": "Oryza sativa",
+            "Variety": "IR64, Sona Masuri, Swarna",
+            "Origin": "Andhra Pradesh, Tamil Nadu, West Bengal",
+            "Grain Length": "5.0-6.0 mm",
+            "Moisture": "Max 14%",
+            "Broken Grains": "Max 5%",
+            "Packaging": "25-50 kg PP bags",
+            "Shelf Life": "2-3 years",
+            "Export Markets": "Africa, Middle East, Southeast Asia"
+          }
+        },
+        {
+          "id": "parboiled-rice",
+          "name": "Parboiled Rice",
+          "image": "parboiled_rice.jpg",
+          "description": "Nutritious parboiled rice with enhanced vitamin content",
+          "specifications": {
+            "Scientific Name": "Oryza sativa",
+            "Process": "Steam treatment before milling",
+            "Origin": "Andhra Pradesh, Tamil Nadu",
+            "Grain Length": "5.0-6.5 mm",
+            "Color": "Golden to light yellow",
+            "Moisture": "Max 14%",
+            "Broken Grains": "Max 5%",
+            "Packaging": "25-50 kg PP bags",
+            "Shelf Life": "2-3 years",
+            "Export Markets": "Africa, Middle East, Europe"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spices",
+      "label": "Spices",
+      "heading": "Aromatic Spices",
+      "blurb": "Premium quality spices with intense aroma and flavor, sourced from India's spice gardens and processed with care.",
+      "products": [
+        {
+          "id": "turmeric-powder",
+          "name": "Turmeric Powder",
+          "image": "turmeric_powder.jpg",
+          "description": "Premium quality turmeric powder with high curcumin content",
+          "specifications": {
+            "Scientific Name": "Curcuma longa",
+            "Origin": "Andhra Pradesh, Tamil Nadu",
+            "Curcumin Content": "3-7%",
+            "Moisture": "Max 10%",
+            "Color": "Golden yellow",
+            "Mesh Size": "80-100 mesh",
+            "Packaging": "25 kg PP bags",
+            "Shelf Life": "2-3 years",
+            "Export Markets": "USA, Europe, Middle East"
+          }
+        },
+        {
+          "id": "turmeric-dry",
+          "name": "Turmeric Dry",
+          "image": "turmeric_dry_v2.webp",
+          "description": "Dried turmeric fingers with natural color and aroma",
+          "specifications": {
+            "Scientific Name": "Curcuma longa",
+            "Type": "Dried fingers/bulbs",
+            "Origin": "Andhra Pradesh, Tamil Nadu, Karnataka",
+            "Curcumin Content": "2-5%",
+            "Moisture": "Max 10%",
+            "Color": "Deep orange to golden",
+            "Size": "2-7 cm length",
+            "Packaging": "25-50 kg jute bags",
+            "Shelf Life": "2-3 years in dry storage",
+            "Export Markets": "USA, Europe, Middle East, Southeast Asia"
+          }
+        },
+        {
+          "id": "green-cardamom",
+          "name": "Green Cardamom",
+          "image": "green_cardamom.jpg",
+          "description": "Premium quality green cardamom with intense aroma",
+          "specifications": {
+            "Scientific Name": "Elettaria cardamomum",
+            "Grade": "AGEB, AGB, AGS",
+            "Origin": "Kerala, Karnataka, Tamil Nadu",
+            "Size": "6-8 mm",
+            "Color": "Green",
+            "Oil Content": "4-8%",
+            "Packaging": "25 kg corrugated boxes",
+            "Shelf Life": "2-3 years",
+            "Export Markets": "Middle East, Europe, USA"
+          }
+        },
+        {
+          "id": "black-cardamom",
+          "name": "Black Cardamom",
+          "image": "black_cardamom.jpg",
+          "description": "Large black cardamom with smoky flavor",
+          "specifications": {
+            "Scientific Name": "Amomum subulatum",
+            "Origin": "Sikkim, Darjeeling, Nepal",
+            "Size": "2-3 cm length",
+            "Color": "Dark brown to black",
+            "Flavor": "Smoky, camphor-like",
+            "Packaging": "25 kg jute bags",
+            "Shelf Life": "2-3 years",
+            "Export Markets": "Middle East, Europe, USA"
+          }
+        },
+        {
+          "id": "black-pepper",
+          "name": "Black Pepper",
+          "image": "black_pepper.webp",
+          "description": "Premium quality black pepper with high piperine content",
+          "specifications": {
+            "Scientific Name": "Piper nigrum",
+            "Grade": "TGSEB, Malabar Garbled",
+            "Origin": "Kerala, Karnataka",
+            "Piperine Content": "5-9%",
+            "Moisture": "Max 12%",
+            "Bulk Density": "500-600 g/L",
+            "Packaging": "25-50 kg jute bags",
+            "Shelf Life": "2-3 years",
+            "Export Markets": "USA, Europe, Middle East"
+          }
+        },
+        {
+          "id": "white-pepper",
+          "name": "White Pepper",
+          "image": "white_pepper.jpg",
+          "description": "Premium white pepper with mild flavor and aroma",
+          "specifications": {
+            "Scientific Name": "Piper nigrum",
+            "Type": "Decorticated black pepper",
+            "Origin": "Kerala, Karnataka",
+            "Piperine Content": "4-7%",
+            "Moisture": "Max 12%",
+            "Color": "Cream to light brown",
+            "Packaging": "25 kg PP bags",
+            "Shelf Life": "2-3 years",
+            "Export Markets": "Europe, USA, Southeast Asia"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pulses",
+      "label": "Pulses",
+      "heading": "Nutritious Pulses",
+      "blurb": "High-protein pulses and lentils, carefully processed and graded to meet international quality standards.",
+      "products": [
+        {
+          "id": "chana-dal",
+          "name": "Chana Dal",
+          "image": "chana_dal.jpg",
+          "description": "Split chickpeas with high protein content",
+          "specifications": {
+            "Scientific Name": "Cicer arietinum",
+            "Type": "Split Bengal gram",
+            "Origin": "Madhya Pradesh, Maharashtra",
+            "Protein": "20-25%",
+            "Moisture": "Max 12%",
+            "Split": "Min 98%",
+            "Packaging": "25-50 kg PP bags",
+            "Shelf Life": "12-18 months",
+            "Export Markets": "Middle East, Europe, USA"
+          }
+        },
+        {
+          "id": "pigeon-peas",
+          "name": "Pigeon Peas (Toor Dal)",
+          "image": "pigeon_peas_raw.jpg",
+          "description": "Premium quality pigeon peas with excellent cooking properties",
+          "specifications": {
+            "Scientific Name": "Cajanus cajan",
+            "Type": "Split pigeon peas",
+            "Origin": "Maharashtra, Karnataka, Gujarat",
+            "Protein": "20-22%",
+            "Moisture": "Max 12%",
+            "Split": "Min 98%",
+            "Color": "Yellow",
+            "Packaging": "25-50 kg PP bags",
+            "Shelf Life": "12-18 months",
+            "Export Markets": "Middle East, Africa, Caribbean"
+          }
+        },
+        {
+          "id": "mung-dal",
+          "name": "Mung Dal",
+          "image": "mung_dal.jpg",
+          "description": "Split green gram with high nutritional value",
+          "specifications": {
+            "Scientific Name": "Vigna radiata",
+            "Type": "Split green gram",
+            "Origin": "Rajasthan, Maharashtra",
+            "Protein": "24-26%",
+            "Moisture": "Max 12%",
+            "Split": "Min 98%",
+            "Color": "Yellow",
+            "Packaging": "25-50 kg PP bags",
+            "Shelf Life": "12-18 months",
+            "Export Markets": "Middle East, Europe, USA"
+          }
+        },
+        {
+          "id": "masoor-dal",
+          "name": "Masoor Dal",
+          "image": "masoor_dal.jpg",
+          "description": "Red lentils with quick cooking properties",
+          "specifications": {
+            "Scientific Name": "Lens culinaris",
+            "Type": "Split red lentils",
+            "Origin": "Madhya Pradesh, Uttar Pradesh",
+            "Protein": "25-28%",
+            "Moisture": "Max 12%",
+            "Split": "Min 98%",
+            "Color": "Orange-red",
+            "Packaging": "25-50 kg PP bags",
+            "Shelf Life": "12-18 months",
+            "Export Markets": "Middle East, Europe, Bangladesh"
+          }
+        }
+      ]
+    },
+    {
+      "id": "otherCommodities",
+      "label": "Other Commodities",
+      "heading": "Other Commodities",
+      "blurb": "Premium nuts and oilseeds with excellent nutritional value, processed and packaged for global export markets.",
+      "products": [
+        {
+          "id": "ground-nuts",
+          "name": "Ground Nuts",
+          "image": "ground_nuts.jpg",
+          "description": "Premium quality ground nuts with high oil content",
+          "specifications": {
+            "Scientific Name": "Arachis hypogaea",
+            "Type": "Raw, Blanched, Roasted",
+            "Origin": "Gujarat, Andhra Pradesh",
+            "Oil Content": "45-50%",
+            "Protein": "25-30%",
+            "Moisture": "Max 8%",
+            "Size": "38/42, 40/50, 50/60",
+            "Packaging": "25-50 kg jute bags",
+            "Shelf Life": "12-18 months",
+            "Export Markets": "Europe, Middle East, Southeast Asia"
+          }
+        },
+        {
+          "id": "soybeans",
+          "name": "Soybeans",
+          "image": "soybeans.jpg",
+          "description": "High-quality soybeans with excellent protein content",
+          "specifications": {
+            "Scientific Name": "Glycine max",
+            "Type": "Yellow, Black varieties",
+            "Origin": "Madhya Pradesh, Maharashtra",
+            "Protein": "35-40%",
+            "Oil Content": "18-22%",
+            "Moisture": "Max 12%",
+            "Packaging": "25-50 kg PP bags",
+            "Shelf Life": "12-18 months",
+            "Export Markets": "Europe, Middle East, Southeast Asia"
+          }
+        },
+        {
+          "id": "cashew-nuts",
+          "name": "Cashew Nuts",
+          "image": "cashew_nuts_raw_v2.png",
+          "description": "Premium quality cashew nuts with excellent taste",
+          "specifications": {
+            "Scientific Name": "Anacardium occidentale",
+            "Grade": "W180, W210, W240, W320",
+            "Origin": "Kerala, Karnataka, Goa",
+            "Moisture": "Max 5%",
+            "Broken": "Max 5%",
+            "Color": "White to light ivory",
+            "Packaging": "10 kg tin containers",
+            "Shelf Life": "12 months",
+            "Export Markets": "USA, Europe, Middle East"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -12,6 +12,8 @@ const Header = () => {
     { name: 'Home', href: '/' },
     { name: 'About', href: '/about' },
     { name: 'Products', href: '/products' },
+    { name: 'Red Chilli', href: '/red-chilli' },
+    { name: 'Mango', href: '/mango' },
     { name: 'Certifications', href: '/certifications' },
     { name: 'Career', href: '/career' },
     { name: 'Blog', href: '/blog' },
@@ -31,6 +33,8 @@ const Header = () => {
                 src={logo}
                 alt="Govindu Brothers Enterprises"
                 className="h-10 w-10 rounded-full object-cover"
+                width="40"
+                height="40"
               />
               <div className="flex flex-col">
                 <span className="navbar-brand text-lg font-bold">
@@ -44,12 +48,12 @@ const Header = () => {
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex space-x-8">
+          <nav className="hidden md:flex items-center space-x-1 lg:space-x-4">
             {navigation.map((item) => (
               <Link
                 key={item.name}
                 to={item.href}
-                className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${isActive(item.href)
+                className={`px-2.5 py-2 rounded-md text-sm font-medium transition-colors ${isActive(item.href)
                   ? 'text-brand-green bg-green-50'
                   : 'text-gray-700 hover:text-brand-green hover:bg-green-50'
                   }`}
@@ -57,15 +61,10 @@ const Header = () => {
                 {item.name}
               </Link>
             ))}
-            <Link
-              to="/red-chilli"
-              className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${location.pathname === '/red-chilli'
-                ? 'text-brand-green bg-green-50'
-                : 'text-gray-700 hover:text-brand-green hover:bg-green-50'
-                }`}
-            >
-              Red Chilli <span className="text-[10px] bg-red-100 text-red-600 px-1.5 py-0.5 rounded-full ml-1">New</span>
-            </Link>
+            {/* Primary conversion CTA */}
+            <Button asChild className="bg-brand-green hover:bg-green-700 text-white ml-2">
+              <Link to="/contact#enquiry">Get a Quote</Link>
+            </Button>
           </nav>
 
           {/* Mobile menu button */}
@@ -75,6 +74,7 @@ const Header = () => {
               size="sm"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               className="text-gray-700"
+              aria-label="Toggle navigation menu"
             >
               {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </Button>
@@ -98,16 +98,11 @@ const Header = () => {
                   {item.name}
                 </Link>
               ))}
-              <Link
-                to="/red-chilli"
-                className={`block px-3 py-2 rounded-md text-base font-medium transition-colors ${location.pathname === '/red-chilli'
-                    ? 'text-brand-green bg-green-50'
-                    : 'text-gray-700 hover:text-brand-green hover:bg-green-50'
-                  }`}
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Red Chilli <span className="text-[10px] bg-red-100 text-red-600 px-1.5 py-0.5 rounded-full ml-1">New</span>
-              </Link>
+              <Button asChild className="w-full bg-brand-green hover:bg-green-700 text-white mt-2">
+                <Link to="/contact#enquiry" onClick={() => setIsMenuOpen(false)}>
+                  Get a Quote
+                </Link>
+              </Button>
             </div>
           </div>
         )}
@@ -117,4 +112,3 @@ const Header = () => {
 }
 
 export default Header
-

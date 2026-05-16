@@ -1,4 +1,10 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://govindubrothers.com/sitemap.xml
+# Block crawling of backend endpoints if co-hosted
+Disallow: /backend/
+Disallow: /contact_form_handler.php
+Disallow: /view_enquiries.php
+Disallow: /products_api.php
+
+Sitemap: https://www.govindubrothers.com/sitemap.xml

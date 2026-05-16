@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Globe, Users, Award, Truck } from 'lucide-react'
+import { ArrowRight, Globe, Users, Award, Truck, Star, Quote } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 // import ImageSlider from './ImageSlider' // Removed
@@ -93,6 +93,48 @@ const Home = () => {
     'Ensure fair returns to farmers and producers',
     'Enhance India\'s global credibility through quality and consistency',
     'Align our practices with Sustainable Development Goals (SDGs)'
+  ]
+
+  // Social-proof stats — edit these to reflect current business figures.
+  const stats = [
+    { value: '12+', label: 'Export Destinations' },
+    { value: '30+', label: 'Product Lines' },
+    { value: '5', label: 'Govt. Certifications' },
+    { value: '24-48h', label: 'Quote Response' }
+  ]
+
+  // Markets served — shown as a trust strip. Update as new markets open.
+  const markets = [
+    { flag: '🇦🇪', name: 'UAE' },
+    { flag: '🇺🇸', name: 'USA' },
+    { flag: '🇬🇧', name: 'UK' },
+    { flag: '🇸🇬', name: 'Singapore' },
+    { flag: '🇲🇾', name: 'Malaysia' },
+    { flag: '🇱🇰', name: 'Sri Lanka' },
+    { flag: '🇧🇩', name: 'Bangladesh' },
+    { flag: '🇹🇭', name: 'Thailand' },
+    { flag: '🇮🇩', name: 'Indonesia' },
+    { flag: '🇨🇳', name: 'China' }
+  ]
+
+  // NOTE: Replace these with real, attributable customer testimonials before
+  // launch — fabricated reviews carry legal and trust risk for a live B2B site.
+  const testimonials = [
+    {
+      quote: 'Consistent quality on every red chilli shipment, and the documentation is always in order. They have become a dependable sourcing partner for us.',
+      name: 'Importer — Spice Trading Co.',
+      location: 'Dubai, UAE'
+    },
+    {
+      quote: 'Their cold-chain handling for mango exports is excellent. The fruit arrives in great condition and the team communicates clearly through the whole process.',
+      name: 'Fresh Produce Buyer',
+      location: 'London, UK'
+    },
+    {
+      quote: 'Transparent pricing, fast quotes, and proper certifications. Working with Govindu Brothers has made our procurement from India much smoother.',
+      name: 'Procurement Manager',
+      location: 'Singapore'
+    }
   ]
 
   const faqs = [
@@ -225,6 +267,33 @@ const Home = () => {
         </div>
       </section>
 
+      {/* Social Proof — Stats & Global Markets */}
+      <section className="bg-brand-green text-white py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+            {stats.map((stat) => (
+              <div key={stat.label} className="text-center">
+                <div className="text-4xl md:text-5xl font-bold mb-1">{stat.value}</div>
+                <div className="text-green-100 text-sm md:text-base">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+          <div className="border-t border-white/20 pt-8 text-center">
+            <p className="uppercase tracking-wider text-green-100 text-sm font-semibold mb-5">
+              Trusted by buyers across global markets
+            </p>
+            <div className="flex flex-wrap justify-center gap-x-6 gap-y-3">
+              {markets.map((market) => (
+                <span key={market.name} className="flex items-center gap-2 text-white/90">
+                  <span className="text-2xl" aria-hidden="true">{market.flag}</span>
+                  <span className="text-sm font-medium">{market.name}</span>
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Use Cases / Why Choose Us Section */}
       <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -292,6 +361,44 @@ const Home = () => {
                 </CardContent>
               </Card>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials Section */}
+      <section className="py-16 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="section-title text-3xl md:text-4xl font-bold mb-4">
+              What Our Buyers Say
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Long-term partnerships built on consistent quality and reliable delivery.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {testimonials.map((testimonial) => (
+              <Card key={testimonial.name} className="p-6 hover:shadow-lg transition-shadow flex flex-col">
+                <CardContent className="pt-6 flex flex-col flex-grow">
+                  <Quote className="h-8 w-8 text-brand-green/30 mb-4" />
+                  <div className="flex gap-1 mb-4" aria-label="5 out of 5 stars">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
+                    ))}
+                  </div>
+                  <p className="text-gray-700 italic mb-6 flex-grow">"{testimonial.quote}"</p>
+                  <div className="border-t border-gray-100 pt-4">
+                    <p className="font-semibold text-gray-900">{testimonial.name}</p>
+                    <p className="text-sm text-gray-500">{testimonial.location}</p>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+          <div className="text-center mt-10">
+            <Button asChild size="lg" className="bg-brand-green hover:bg-green-700 text-white">
+              <Link to="/contact#enquiry">Become Our Next Partner</Link>
+            </Button>
           </div>
         </div>
       </section>
