@@ -104,21 +104,68 @@ export const blogPosts = [
     dateISO: '2026-08-07',
     category: 'Trade Notes',
     author: 'Rahul Govindu, Govindu Brothers Team',
-    keywords: 'Pettah Market Colombo, Sri Lanka rice importers, India Sri Lanka trade, dried chilli Sri Lanka, parboiled rice Sri Lanka, Colombo spice traders, Indian exporter Sri Lanka',
-    summary: 'In March we spent time in Colombo\'s Pettah Market and met more than 30 traders. What we learned about how Sri Lanka really buys Indian chillies and rice — license windows, trust networks, and proximity as a superpower.',
+    image: '/blog-images/pettah-4.webp',
+    keywords: 'Pettah Market Colombo, Sri Lanka rice importers, India Sri Lanka trade, dried chilli Sri Lanka, onion export Sri Lanka, Pettah onion traders, parboiled rice Sri Lanka, Colombo spice traders, Indian exporter Sri Lanka',
+    summary: 'In March we spent time in Colombo\'s Pettah Market and met more than 30 traders. What we learned about the ₹1,000-crore onion and chilli corridor from India, the customs realities, trust networks — and the hand pullers who keep it all moving.',
     content: `
-      <p class="lead text-xl text-gray-600 mb-6">This March we travelled to Colombo and did what we believe every serious exporter should do: walked the market. <strong>Pettah</strong> — Colombo's dense wholesale district — is where Sri Lanka's imported food trade concentrates, street by street: grains here, spices there, dry goods a block over. Across the visit we met <strong>more than thirty traders and importers</strong>, and the conversations reshaped how we think about one of India's most natural trading partners.</p>
+      <p class="lead text-xl text-gray-600 mb-6">This March we travelled to Colombo and did what we believe every serious exporter should do: walked the market. <strong>Pettah</strong> is the heart of Colombo's — and really Sri Lanka's — commodity trade. Almost every merchant trader in the country, across every commodity, has a presence in these dense streets: grains here, spices there, onions and dry goods a block over. Across the visit we met <strong>more than thirty traders and importers</strong> — warm, welcoming people who gave a first-time visitor their time and their honest numbers — and the conversations reshaped how we think about one of India's most natural trading partners.</p>
+
+      <div class="grid md:grid-cols-2 gap-4 my-8">
+        <figure>
+          <img src="/blog-images/pettah-2.webp" alt="Rahul Govindu arriving at Bandaranaike International Airport, Colombo" loading="lazy" decoding="async" width="1200" height="900" class="rounded-lg w-full h-auto" />
+          <figcaption class="text-sm text-gray-500 mt-2">Touchdown in Colombo — the start of a week on the ground.</figcaption>
+        </figure>
+        <figure>
+          <img src="/blog-images/pettah-5.webp" alt="Rahul Govindu at the Lotus Tower in Colombo, Sri Lanka" loading="lazy" decoding="async" width="1200" height="1600" class="rounded-lg w-full h-auto object-cover" />
+          <figcaption class="text-sm text-gray-500 mt-2">Colombo's Lotus Tower — minutes from the trading streets of Pettah.</figcaption>
+        </figure>
+      </div>
 
       <h2 class="text-3xl font-bold text-brand-green mt-12 mb-6">Why Sri Lanka Matters More Than Its Size</h2>
-      <p class="mb-6">On paper, Sri Lanka is a mid-sized market. In practice, it is one of the largest buyers of <strong>Indian dried red chillies</strong> in the world — a staple of Sri Lankan cuisine that the island overwhelmingly imports rather than grows at scale. Add rice (in specific windows — more on that below), pulses and spices, and India is woven into the daily Sri Lankan kitchen. Proximity is the quiet superpower: a container from South Indian ports reaches Colombo in days, not weeks, which means fresher stock, faster cycles and lower freight than any competing origin.</p>
+      <p class="mb-6">On paper, Sri Lanka is a mid-sized market. In practice, it is one of the largest buyers of <strong>Indian dried red chillies</strong> in the world — a staple of Sri Lankan cuisine that the island overwhelmingly imports rather than grows at scale. Add onions, rice (in specific windows — more on that below), pulses and spices, and India is woven into the daily Sri Lankan kitchen. Proximity is the quiet superpower: a container from South Indian ports reaches Colombo in days, not weeks, which means fresher stock, faster cycles and lower freight than any competing origin.</p>
+
+      <h2 class="text-3xl font-bold text-brand-green mt-12 mb-6">The ₹1,000-Crore Corridor: Onions and Chillies</h2>
+      <p class="mb-6">Pettah's traders were generous with their numbers, and two commodities tower over everything else. By the estimates we heard on the ground, this market's network imports roughly <strong>₹400 crore of onions</strong> and <strong>₹600 crore of red chillies</strong> from India — a corridor of around a thousand crore rupees in just two commodities, flowing through a few streets to feed a nation of <strong>more than two crore people</strong>. Standing in an onion store with sacks stacked to the ceiling, you understand: this is not a niche trade, it is national food infrastructure.</p>
+
+      <div class="grid md:grid-cols-2 gap-4 my-8">
+        <figure>
+          <img src="/blog-images/pettah-3.webp" alt="Indian red onions in hand at a Pettah Market onion store with sacks stacked behind" loading="lazy" decoding="async" width="1200" height="1600" class="rounded-lg w-full h-auto" />
+          <figcaption class="text-sm text-gray-500 mt-2">Indian red onions at a Pettah wholesale store — part of a roughly ₹400-crore annual flow.</figcaption>
+        </figure>
+        <figure>
+          <img src="/blog-images/pettah-7.webp" alt="Onion traders from Pakistan, India and Sri Lanka together at a Pettah Market store in front of onion sacks" loading="lazy" decoding="async" width="1200" height="1600" class="rounded-lg w-full h-auto" />
+          <figcaption class="text-sm text-gray-500 mt-2">Three countries, one frame: a Pakistani trader, an Indian exporter and a Sri Lankan merchant in the same onion store.</figcaption>
+        </figure>
+      </div>
+      <p class="mb-6">That second photo says something the statistics cannot. In one Pettah onion store we stood with a <strong>Pakistani trader and a Sri Lankan merchant</strong> — three nationalities in one doorway, all moving the same commodity through the same market. Trade routes compete; traders, in our experience, mostly cooperate.</p>
 
       <h2 class="text-3xl font-bold text-brand-green mt-12 mb-6">What Thirty Trader Conversations Taught Us</h2>
+      <div class="grid md:grid-cols-2 gap-4 my-8">
+        <figure>
+          <img src="/blog-images/pettah-4.webp" alt="Rahul Govindu with three Sri Lankan commodity traders at their Pettah Market shop" loading="lazy" decoding="async" width="1200" height="900" class="rounded-lg w-full h-auto" />
+          <figcaption class="text-sm text-gray-500 mt-2">With traders at their Pettah shop — thirty-plus meetings, every one of them warm and welcoming.</figcaption>
+        </figure>
+        <figure>
+          <img src="/blog-images/pettah-6.webp" alt="Rahul Govindu with a pulses trader at his Pettah Market shop, sample bowls of dals on the counter" loading="lazy" decoding="async" width="1200" height="1600" class="rounded-lg w-full h-auto object-cover" />
+          <figcaption class="text-sm text-gray-500 mt-2">Sample bowls and a calculator on the counter — how deals have been made in Pettah for generations.</figcaption>
+        </figure>
+      </div>
+      <p class="mb-4">The welcome was warmer than any trade fair — shop after shop poured tea, opened sample tins and talked numbers openly. And the same lessons kept repeating:</p>
       <ul class="list-disc pl-6 space-y-3 mb-8">
         <li><strong>The license window rhythm.</strong> Rice imports into Sri Lanka move in bursts: when domestic harvests fall short, the government opens import licenses — and the buyers who win are those whose suppliers can load <em>immediately</em>. Relationships built in the quiet months decide who gets called on day one of a window.</li>
         <li><strong>Trust networks over tenders.</strong> Pettah runs on long-standing relationships and word of honour. A new supplier is not tested with a contract; they are tested with a small lot, watched closely, and then — if the lot lands as promised — the orders grow. Consistency is the only marketing that works there.</li>
         <li><strong>Chilli quality is read by eye and hand.</strong> Colombo's traders judge colour, wrinkle, stem-cut and moisture in seconds, physically. Specifications matter, but the sample bag decides. Our <a href="/red-chilli" class="text-brand-green underline">Teja S17 and Sannam S4</a> from the Guntur–Warangal belt speak exactly this language.</li>
         <li><strong>Currency and payment pragmatism.</strong> Traders think hard about exchange exposure and payment structure. Suppliers who can work flexibly within proper banking channels — clean LC practice, sensible terms — remove a real source of friction.</li>
+        <li><strong>Duty and customs clearance are the exporter's biggest hurdle.</strong> Every trader we met said the same thing: the hard part of the India–Sri Lanka corridor is not demand, it is the border — duty structures and customs clearance that can stall a consignment. The suppliers who thrive are those whose documentation is flawless before the vessel sails, so clearance friction stays at a minimum.</li>
       </ul>
+
+      <h2 class="text-3xl font-bold text-brand-green mt-12 mb-6">The Hand Pullers of Pettah</h2>
+      <p class="mb-6">One group deserves a mention of their own. Pettah has no conveyor belts and no forklifts in its lanes — it has <strong>hand pullers</strong>: men who move tonnes of onions, chillies, rice and spices through the market's narrow streets on wooden hand carts, load after load, from before dawn until the shutters come down. Their hard work is the reason the market functions at all — every sack that reaches a shop shelf in Colombo, and onward to every corner of the country, has passed over a hand puller's cart. No account of Pettah is honest without them.</p>
+
+      <figure class="my-8">
+        <img src="/blog-images/pettah-1.webp" alt="Wooden hand-pull carts lined up at night outside shops in Pettah Market, Colombo" loading="lazy" decoding="async" width="1200" height="1600" class="rounded-lg w-full h-auto" />
+        <figcaption class="text-sm text-gray-500 mt-2">The hand pullers' carts resting at night outside Pettah's shops — the market's real supply chain, parked until dawn.</figcaption>
+      </figure>
 
       <h2 class="text-3xl font-bold text-brand-green mt-12 mb-6">The India–Sri Lanka Advantage, Done Right</h2>
       <p class="mb-6">Ground reality confirmed what the trade statistics hint at: this is a corridor where <strong>speed, trust and product knowledge</strong> beat scale. A supplier three days away who answers the phone, ships true-to-sample chillies and stands ready when a rice license window opens is worth more to a Pettah wholesaler than a distant giant with a catalogue.</p>
