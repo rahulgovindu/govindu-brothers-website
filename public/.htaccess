@@ -1,0 +1,69 @@
+# Govindu Brothers — Apache hosting config
+# Lives in public/ and is copied into dist/ on every build, so it deploys with the site.
+
+# ---------- Canonical host: force HTTPS and non-www ----------
+# (matches the canonical URLs baked into the pages: https://govindubrothers.com)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} off
+  RewriteRule ^ https://govindubrothers.com%{REQUEST_URI} [L,R=301]
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# ---------- 404 handling ----------
+# Unknown paths get the prerendered 404 page (React NotFound).
+ErrorDocument 404 /404.html
+
+# ---------- Compression ----------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml
+  AddOutputFilterByType DEFLATE application/javascript application/json application/xml
+  AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+# ---------- Caching ----------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  # HTML changes on every deploy — always revalidate
+  ExpiresByType text/html "access plus 0 seconds"
+  # Vite assets are content-hashed — cache forever
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/css "access plus 1 year"
+  # Images/fonts
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/x-icon "access plus 1 month"
+  # Sitemap/robots refresh daily
+  ExpiresByType application/xml "access plus 1 day"
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Immutable flag for hashed bundles
+  <FilesMatch "\.(js|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(html)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+
+  # ---------- Security headers ----------
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  # HSTS: 6 months. Only active over HTTPS; extend/preload once confirmed stable.
+  Header always set Strict-Transport-Security "max-age=15768000" env=HTTPS
+
+  # Content-Security-Policy — TEST BEFORE ENABLING.
+  # Uncomment after verifying the deployed site works (check the contact form,
+  # analytics after consent, and all pages). 'unsafe-inline' for styles is
+  # required by React inline style attributes.
+  # Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; font-src 'self'; frame-ancestors 'self'"
+</IfModule>
+
+# Block access to source maps if any slip into a deploy
+<FilesMatch "\.map$">
+  Require all denied
+</FilesMatch>
