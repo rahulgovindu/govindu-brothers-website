@@ -9,13 +9,19 @@ import { MapPin, Phone, Mail, Clock, Send, Building, User, Globe, CheckCircle, A
 import SEO from './SEO'
 
 const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    country: '',
-    phone: '',
-    subject: '',
-    message: ''
+  // Arriving from a product page (?product=Basmati%20Rice) pre-fills the enquiry
+  const [formData, setFormData] = useState(() => {
+    const product = new URLSearchParams(window.location.search).get('product')
+    return {
+      name: '',
+      email: '',
+      country: '',
+      phone: '',
+      subject: product ? 'Product Inquiry' : '',
+      message: product
+        ? `I am interested in ${product}. Please share your best offer including specifications, packaging options and delivered pricing.\n\nDestination port: \nTarget quantity: `
+        : ''
+    }
   })
 
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -110,9 +116,10 @@ const Contact = () => {
     }
   ]
 
-  // Handle hash scrolling
+  // Scroll to the form when arriving via #enquiry or a product deep-link
   React.useEffect(() => {
-    if (window.location.hash === '#enquiry') {
+    const product = new URLSearchParams(window.location.search).get('product');
+    if (product || window.location.hash === '#enquiry') {
       const element = document.getElementById('enquiry');
       if (element) {
         element.scrollIntoView({ behavior: 'smooth' });

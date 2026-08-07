@@ -1,5 +1,73 @@
 export const blogPosts = [
   {
+    id: 'sella-basmati-saudi-arabia-sfda-halal-checklist',
+    title: 'Exporting Sella Basmati to Saudi Arabia: The SFDA, Halal & Labeling Checklist',
+    date: 'August 7, 2026',
+    dateISO: '2026-08-07',
+    category: 'Market Guide',
+    author: 'Govindu Brothers Team',
+    keywords: 'sella basmati Saudi Arabia, SFDA rice registration, Halal certified basmati, Arabic label rice, basmati rice importer Saudi, golden sella supplier',
+    summary: 'Saudi Arabia is the world’s largest buyer of sella basmati. Here is the complete compliance checklist — SFDA registration, Halal certification and Arabic labeling — that every importer and supplier must clear.',
+    content: `
+      <p class="lead text-xl text-gray-600 mb-6">Saudi Arabia imports more basmati rice than any other country on earth — and the overwhelming majority of it is <strong>sella (parboiled) basmati</strong>, prized by Saudi households and the Kingdom's enormous catering sector for grains that never turn sticky. But entering this market is a compliance exercise as much as a commercial one. Here is the checklist we work through with every Saudi buyer.</p>
+
+      <h2 class="text-3xl font-bold text-brand-green mt-12 mb-6">1. SFDA Registration</h2>
+      <p class="mb-6">Every food product entering the Kingdom must be registered with the <strong>Saudi Food and Drug Authority (SFDA)</strong> through the importer's account on the SFDA's e-services portal. The supplier's role is to provide a complete technical file: product specification, ingredient declaration (for rice: variety and crop year), facility details and label artwork. A supplier who delivers this file ready-made saves the importer weeks of back-and-forth — which is exactly why we prepare SFDA product files as a standard part of every Saudi offer.</p>
+
+      <h2 class="text-3xl font-bold text-brand-green mt-12 mb-6">2. Halal Certification</h2>
+      <p class="mb-6">While rice itself is inherently halal, Saudi importers and retail chains increasingly require a <strong>Halal certificate covering processing and packing</strong> from a certification body recognized by the Saudi authorities. This certifies that the facility, handling and packaging chain meet halal integrity requirements — no cross-contamination with non-halal goods in storage or transport.</p>
+
+      <h2 class="text-3xl font-bold text-brand-green mt-12 mb-6">3. Arabic Labeling — Get This Right the First Time</h2>
+      <p>Label rejections are the most common (and most avoidable) cause of customs delays at Jeddah and Dammam. The label must carry, in Arabic or bilingual Arabic-English:</p>
+      <ul class="list-disc pl-6 space-y-3 mb-8">
+        <li>Product name and variety (e.g. أرز بسمتي سيلا — sella basmati rice)</li>
+        <li>Net weight, country of origin (India), and the importer's name and address</li>
+        <li><strong>Production and expiry dates in both Hijri and Gregorian calendars</strong></li>
+        <li>Storage conditions and batch/lot number for traceability</li>
+      </ul>
+
+      <h2 class="text-3xl font-bold text-brand-green mt-12 mb-6">4. What Saudi Buyers Actually Order</h2>
+      <p class="mb-6">The volume market is <strong>1121 Golden Sella</strong> in 5 kg, 10 kg and 40 kg packs — much of it under the importer's own brand. Private-label capability is therefore not an extra; it is the entry ticket. We print buyer-brand bags with compliant Arabic labels and hold artwork on file so repeat orders ship without lead-time penalties.</p>
+
+      <h2 class="text-3xl font-bold text-brand-green mt-12 mb-6">The Bottom Line</h2>
+      <p>Saudi Arabia rewards suppliers who make compliance effortless for the importer. Our Saudi-ready package — SFDA technical file, Halal documentation, Hijri-Gregorian labels and private-label sella packing — is built to do exactly that. <a href="/basmati-rice" class="text-brand-green underline">Explore our basmati grades</a> or <a href="/ar/basmati-rice" class="text-brand-green underline">اقرأ بالعربية</a>.</p>
+    `
+  },
+  {
+    id: 'west-africa-parboiled-rice-imports-doubled',
+    title: 'Why West Africa’s Parboiled Rice Imports Doubled — and How Importers Can Secure Reliable Supply',
+    date: 'August 7, 2026',
+    dateISO: '2026-08-07',
+    category: 'Market Insight',
+    author: 'Govindu Brothers Team',
+    keywords: 'parboiled rice West Africa, rice importer Cotonou, IR64 parboiled supplier, rice import Abidjan, parboiled rice Benin Togo, Indian rice exporter Africa',
+    summary: 'Benin, Côte d’Ivoire, Togo and Guinea have doubled their parboiled rice imports from India. What is driving the surge, and what separates reliable suppliers from the rest.',
+    content: `
+      <p class="lead text-xl text-gray-600 mb-6">Something remarkable happened in the 2024–25 season: Indian parboiled rice shipments to <strong>Benin more than doubled</strong>, Côte d’Ivoire grew over 110%, Togo rose by half again, and Liberia and Sierra Leone doubled outright. West Africa has become the fastest-growing rice region in the world — and parboiled rice is what it buys.</p>
+
+      <h2 class="text-3xl font-bold text-brand-green mt-12 mb-6">Why Parboiled, and Why Now?</h2>
+      <ul class="list-disc pl-6 space-y-3 mb-8">
+        <li><strong>Consumer preference:</strong> parboiling firms the grain and suits the region's staple dishes — parboiled rice holds up in sauces where raw white rice turns mushy.</li>
+        <li><strong>Nutrition and shelf life:</strong> the parboiling process drives micronutrients into the grain and hardens it against humid-climate storage.</li>
+        <li><strong>Price logic:</strong> Indian IR64 parboiled offers the most competitive landed cost per calorie of any imported staple, especially after India's export policy stabilised.</li>
+        <li><strong>The transit economy:</strong> Cotonou and Lomé are not just consumption markets — they are re-export corridors feeding the Sahel, multiplying real demand at the port.</li>
+      </ul>
+
+      <h2 class="text-3xl font-bold text-brand-green mt-12 mb-6">What Separates a Reliable Supplier</h2>
+      <p>Volume growth has attracted every trader with a phone. Importers in Cotonou, Abidjan and Conakry tell us the same three things decide who they reorder from:</p>
+      <ol class="list-decimal pl-6 space-y-3 mb-8">
+        <li><strong>Documents that clear the bank first time.</strong> Francophone banks are strict on LC documentary compliance. A single discrepancy costs weeks. Clean, complete document sets — invoice, B/L, certificate of origin, phytosanitary, fumigation, COA — are worth more than a dollar off the price.</li>
+        <li><strong>Consistent grain, shipment after shipment.</strong> Sortex sorting and per-lot moisture control mean the tenth container matches the first. One off-spec shipment destroys a wholesale brand built over years.</li>
+        <li><strong>Pre-shipment inspection without friction.</strong> SGS, Intertek or Bureau Veritas at the load port, arranged by the supplier, at the buyer's nomination.</li>
+      </ol>
+
+      <h2 class="text-3xl font-bold text-brand-green mt-12 mb-6">Our West Africa Program</h2>
+      <p class="mb-6">Govindu Brothers ships IR64 parboiled (5% and 25% broken) and Swarna parboiled from Kakinada and Chennai to all major West African ports, with French and Portuguese private-label bags, PSI on request and documentation built for regional banks. We answer on WhatsApp in French and English.</p>
+
+      <p><a href="/parboiled-rice" class="text-brand-green underline">See our parboiled rice grades</a> — also available <a href="/fr/parboiled-rice" class="text-brand-green underline">en français</a>.</p>
+    `
+  },
+  {
     id: 'red-chilli-export-india-guntur-teja-sannam',
     title: 'Red Chilli Export: Why India’s Guntur S17 Teja and Sannam S4 Rule the Global Spice Market',
     date: 'December 20, 2025',

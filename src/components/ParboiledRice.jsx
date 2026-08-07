@@ -90,7 +90,22 @@ const ParboiledRice = () => {
                 description="Indian parboiled rice exporter (HS Code 10063010). IR64 5% and 25% broken, Swarna parboiled and Sona Masoori. Sortex cleaned, container and bulk shipments to West Africa, Gulf and Asia. LC terms accepted."
                 keywords="parboiled rice exporter India, IR64 parboiled rice 5% broken, parboiled rice supplier West Africa, Swarna parboiled rice, rice HS code 10063010, sella rice bulk supplier, Sona Masoori exporter"
                 url="/parboiled-rice"
+                alternates={[
+                    { hrefLang: 'en', href: '/parboiled-rice' },
+                    { hrefLang: 'ar', href: '/ar/parboiled-rice' },
+                    { hrefLang: 'fr', href: '/fr/parboiled-rice' },
+                    { hrefLang: 'x-default', href: '/parboiled-rice' },
+                ]}
             />
+
+            {/* Language switcher */}
+            <div className="bg-gray-100 border-b">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 text-sm flex gap-4">
+                    <span className="font-semibold text-brand-green">English</span>
+                    <Link to="/ar/parboiled-rice" className="text-gray-600 hover:text-brand-green">العربية</Link>
+                    <Link to="/fr/parboiled-rice" className="text-gray-600 hover:text-brand-green">Français</Link>
+                </div>
+            </div>
 
             <script type="application/ld+json">
                 {JSON.stringify({
@@ -159,7 +174,7 @@ const ParboiledRice = () => {
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4">
                         <Button asChild size="lg" className="bg-brand-green hover:bg-green-700 text-white">
-                            <Link to="/contact#enquiry">
+                            <Link to="/contact?product=Parboiled%20Rice#enquiry">
                                 Request a Quote <ArrowRight className="ml-2 h-5 w-5" />
                             </Link>
                         </Button>
@@ -270,7 +285,7 @@ const ParboiledRice = () => {
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                         <Button asChild size="lg" className="bg-brand-green hover:bg-green-700 text-white">
-                            <Link to="/contact#enquiry">Send Enquiry</Link>
+                            <Link to="/contact?product=Parboiled%20Rice#enquiry">Send Enquiry</Link>
                         </Button>
                         <Button asChild size="lg" variant="outline" className="border-brand-green text-brand-green hover:bg-green-50">
                             <Link to="/export-markets">See Market Compliance</Link>

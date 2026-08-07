@@ -22,6 +22,9 @@ const BasmatiRice = lazy(() => import('./components/BasmatiRice'))
 const ParboiledRice = lazy(() => import('./components/ParboiledRice'))
 const ChilliPowder = lazy(() => import('./components/ChilliPowder'))
 const ExportMarkets = lazy(() => import('./components/ExportMarkets'))
+const BasmatiRiceAr = lazy(() => import('./components/BasmatiRiceAr'))
+const ParboiledRiceAr = lazy(() => import('./components/ParboiledRiceAr'))
+const ParboiledRiceFr = lazy(() => import('./components/ParboiledRiceFr'))
 const NotFound = lazy(() => import('./components/NotFound'))
 const TermsOfService = lazy(() => import('./components/TermsOfService'))
 const BlogPost = lazy(() => import('./components/BlogPost'))
@@ -57,6 +60,9 @@ function App() {
               <Route path="/parboiled-rice" element={<ParboiledRice />} />
               <Route path="/chilli-powder" element={<ChilliPowder />} />
               <Route path="/export-markets" element={<ExportMarkets />} />
+              <Route path="/ar/basmati-rice" element={<BasmatiRiceAr />} />
+              <Route path="/ar/parboiled-rice" element={<ParboiledRiceAr />} />
+              <Route path="/fr/parboiled-rice" element={<ParboiledRiceFr />} />
               <Route path="/certifications" element={<Certifications />} />
               <Route path="/career" element={<Career />} />
               <Route path="/blog" element={<Blog />} />

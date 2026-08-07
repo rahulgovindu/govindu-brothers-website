@@ -98,7 +98,20 @@ const BasmatiRice = () => {
                 description="Premium basmati rice exporter from India (HS Code 10063020). 1121 Steam, Golden Sella, White Sella, Pusa and Traditional basmati. Aged 12-24 months, 8.35mm+ grains, private-label packing, worldwide shipping."
                 keywords="basmati rice exporter India, 1121 basmati rice supplier, golden sella basmati, 1121 steam basmati, basmati rice HS code 10063020, private label basmati rice, basmati rice bulk supplier"
                 url="/basmati-rice"
+                alternates={[
+                    { hrefLang: 'en', href: '/basmati-rice' },
+                    { hrefLang: 'ar', href: '/ar/basmati-rice' },
+                    { hrefLang: 'x-default', href: '/basmati-rice' },
+                ]}
             />
+
+            {/* Language switcher */}
+            <div className="bg-gray-100 border-b">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 text-sm flex gap-4">
+                    <span className="font-semibold text-brand-green">English</span>
+                    <Link to="/ar/basmati-rice" className="text-gray-600 hover:text-brand-green">العربية</Link>
+                </div>
+            </div>
 
             <script type="application/ld+json">
                 {JSON.stringify({
@@ -167,7 +180,7 @@ const BasmatiRice = () => {
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4">
                         <Button asChild size="lg" className="bg-brand-green hover:bg-green-700 text-white">
-                            <Link to="/contact#enquiry">
+                            <Link to="/contact?product=Basmati%20Rice#enquiry">
                                 Request a Quote <ArrowRight className="ml-2 h-5 w-5" />
                             </Link>
                         </Button>
@@ -275,7 +288,7 @@ const BasmatiRice = () => {
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                         <Button asChild size="lg" className="bg-brand-green hover:bg-green-700 text-white">
-                            <Link to="/contact#enquiry">Send Enquiry</Link>
+                            <Link to="/contact?product=Basmati%20Rice#enquiry">Send Enquiry</Link>
                         </Button>
                         <Button asChild size="lg" variant="outline" className="border-brand-green text-brand-green hover:bg-green-50">
                             <Link to="/parboiled-rice">Also Exporting: Parboiled Rice</Link>

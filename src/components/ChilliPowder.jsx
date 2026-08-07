@@ -158,7 +158,7 @@ const ChilliPowder = () => {
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4">
                         <Button asChild size="lg" className="bg-brand-green hover:bg-green-700 text-white">
-                            <Link to="/contact#enquiry">
+                            <Link to="/contact?product=Chilli%20Powder#enquiry">
                                 Request a Quote <ArrowRight className="ml-2 h-5 w-5" />
                             </Link>
                         </Button>
@@ -266,7 +266,7 @@ const ChilliPowder = () => {
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                         <Button asChild size="lg" className="bg-brand-green hover:bg-green-700 text-white">
-                            <Link to="/contact#enquiry">Send Enquiry</Link>
+                            <Link to="/contact?product=Chilli%20Powder#enquiry">Send Enquiry</Link>
                         </Button>
                         <Button asChild size="lg" variant="outline" className="border-brand-green text-brand-green hover:bg-green-50">
                             <Link to="/red-chilli">Explore Whole Chillies</Link>

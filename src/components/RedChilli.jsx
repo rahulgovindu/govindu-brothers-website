@@ -70,7 +70,7 @@ const RedChilli = () => {
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                         <Button asChild size="lg" className="bg-brand-green hover:bg-brand-green/90 text-white font-semibold px-8 py-6 text-lg rounded-full shadow-lg hover:shadow-xl transition-all duration-300">
-                            <Link to="/contact#enquiry">Request Quotation</Link>
+                            <Link to="/contact?product=Red%20Chillies#enquiry">Request Quotation</Link>
                         </Button>
                         <Button size="lg" variant="outline" className="border-white text-brand-green hover:bg-white/10 hover:text-white font-semibold px-8 py-6 text-lg rounded-full backdrop-blur-sm">
                             View Specifications
