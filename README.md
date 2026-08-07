@@ -1,49 +1,73 @@
-# Govindu Brothers Enterprises — Website
+# Govindu Brothers Enterprises — Production Export Business Website
 
-Marketing/lead-generation website for Govindu Brothers Enterprises (Indian agricultural exports), served at https://govindubrothers.com.
+**Live at [govindubrothers.com](https://govindubrothers.com)** · The digital storefront of a real, operating Indian agri-export company — shipping basmati and parboiled rice, red chillies, spices and fresh produce to the Gulf, Sri Lanka, and beyond. First reefer container delivered to Dubai, 2026.
 
-## Stack
+Designed, engineered and shipped end-to-end by **[Rahul Govindu](https://www.thewayforward.in/)** — founder of the business *and* the developer of its platform — using an AI-assisted development workflow (Claude Code) that took the site from a code review to a production-ready, multilingual, SEO-architected platform in a matter of days. This repository is both a working business asset and a demonstration of that build capability.
 
-- React 19 + Vite 6 (SPA with route-level code splitting)
-- Tailwind CSS 4 + shadcn/ui (only the components actually used are kept in `src/components/ui/`)
-- React Router 7
-- react-helmet-async for per-page meta tags
-- Puppeteer-based prerendering (`scripts/prerender.js`) so every route ships static HTML for SEO
+## Tech Stack
 
-## Commands
+| Layer | Choice |
+|---|---|
+| UI | React 19, Tailwind CSS 4, shadcn/ui (Radix primitives), lucide-react |
+| Routing | React Router 7 with route-level code splitting (`React.lazy`) |
+| Build | Vite 6 |
+| SEO rendering | Custom Puppeteer prerender pipeline — every route ships as static HTML |
+| Meta management | react-helmet-async (per-page titles, OG/Twitter cards, hreflang, JSON-LD) |
+| Imaging | sharp + heic-convert — iPhone HEIC → optimized WebP pipeline |
+| Quality gates | ESLint 9 (flat config) + custom prebuild data validator |
+| Hosting | Static Apache hosting (`.htaccess`: redirects, caching, security headers) |
+
+## Engineering Highlights
+
+- **SPA that ships as a static site.** A custom, cross-platform prerender script boots `vite preview`, walks every route with Puppeteer (including dynamic `/blog/:id` pages) and writes 26 static HTML pages — full SEO crawlability with zero server runtime.
+- **Single source of truth for routes.** `src/routes.js` + `src/data/blogPosts.js` drive the router, the generated `sitemap.xml` (with real `lastmod` dates) and the prerenderer. Adding a blog post automatically adds its route, sitemap entry and static page.
+- **A build that refuses to ship bad data.** `scripts/validate-data.js` runs first in every build: blog-post field/ID/date validation, internal-link checking against real routes, sitemap metadata rules, and routes ↔ router drift detection.
+- **Internationalization with intent.** English, **Arabic (full RTL)** and **French** landing pages targeted at real trade corridors (GCC, francophone West Africa), wired with reciprocal `hreflang` alternates and per-page `<html lang/dir>`.
+- **Structured data throughout.** Organization, Product (with HS codes as `additionalProperty`), FAQPage, BreadcrumbList and BlogPosting JSON-LD on their respective pages.
+- **Performance engineering.** Content-hashed immutable assets, LCP image preloading with `fetchpriority`, comprehensive lazy loading, and an in-place image optimizer that cut the asset payload from 19.4MB to 11.2MB.
+- **Privacy by design.** Google Analytics loads only after explicit consent (GDPR-ready for EU/UK buyers); analytics is absent from the prerendered HTML entirely.
+- **Accessibility.** Skip links, `aria-expanded`/`aria-live` wiring, carousel pause control with `prefers-reduced-motion` support, error boundary with a human recovery path.
+
+## Skills This Project Demonstrates
+
+Frontend architecture · SEO engineering (technical + content) · schema.org structured data · i18n/RTL · web performance · accessibility (WCAG) · privacy compliance · build tooling & DX · image processing pipelines · Apache deployment · B2B content strategy grounded in real trade data · **AI-assisted development at production quality** — the workflow that also delivers client projects at [Rose Media House](https://www.rosemediahouse.in).
+
+---
+
+## Working on the Site
 
 ```bash
 npm install        # install dependencies
 npm run dev        # dev server at http://localhost:5173
 npm run lint       # ESLint
-npm run build      # vite build + sitemap generation + prerender into dist/
+npm run validate   # data validation only
+npm run build      # validate + vite build + sitemap + prerender into dist/
 npm run preview    # serve the built dist/ locally
 ```
 
-## Project layout
+## Project Layout
 
-- `src/components/` — page components (one per route) and shared UI (Header, Footer, SEO, ConsentBanner, …)
-- `src/data/blogPosts.js` — blog content (id, title, dates, HTML body). Adding a post here automatically adds its route, sitemap entry, and prerendered page.
-- `src/routes.js` — **single source of truth for routes.** Consumed by App.jsx, the sitemap generator, and the prerenderer. Add new pages here.
-- `src/utils/schemas.js` — schema.org Organization data. Keep the phone/address here in sync with Contact.jsx and Footer.jsx (NAP consistency matters for SEO).
-- `scripts/validate-data.js` — runs first in every build; fails the build on invalid blog/route data or routes.js ↔ App.jsx drift (`npm run validate` to run standalone)
-- `public/.htaccess` — Apache config deployed with the site: HTTPS/non-www redirects, caching, security headers. The CSP header inside is commented out — test on the live site before enabling it.
-- `scripts/generate-sitemap.js` — writes `dist/sitemap.xml` from routes + blog posts (runs during build)
-- `scripts/prerender.js` — starts `vite preview`, renders every route with Puppeteer, saves static HTML into `dist/`
-- `scripts/optimize-images.js` — one-off/maintenance script; recompresses oversized images in `src/assets/` and `public/` in place (run after adding new images)
+- `src/components/` — page components (one per route) and shared UI (Header, Footer, SEO, ConsentBanner, ComplianceSection, …)
+- `src/data/blogPosts.js` — blog content. First entry = featured post on `/blog`. Adding a post automatically adds its route, sitemap entry, and prerendered page.
+- `src/routes.js` — **single source of truth for routes.** Consumed by the sitemap generator and the prerenderer. Add new pages here *and* in `App.jsx` (the validator enforces both).
+- `src/utils/schemas.js` — schema.org Organization data. Keep phone/address in sync with Contact.jsx and Footer.jsx (NAP consistency).
+- `scripts/validate-data.js` — prebuild guardrail (`npm run validate`)
+- `scripts/generate-sitemap.js` — writes `dist/sitemap.xml` from routes + blog posts
+- `scripts/prerender.js` — Puppeteer prerendering of all routes
+- `scripts/optimize-images.js` — in-place image recompression (run after adding images)
+- `scripts/convert-heic.js` — iPhone HEIC → web WebP: `node scripts/convert-heic.js "<folder>" <prefix>`
+- `public/.htaccess` — Apache config deployed with the site (redirects, caching, security headers; CSP included but commented until tested live)
 
 ## Deployment
 
-The site is static: upload the contents of `dist/` to the web host's document root.
+The site is fully static: upload the contents of `dist/` (including the hidden `.htaccess`) to the web host's document root.
 
-**Backend dependency:** the contact form POSTs to `/contact_form_handler.php`, which lives **on the hosting server, not in this repo**. If you migrate hosts, that file must be migrated too (and should be reviewed for validation/rate limiting).
+**Backend dependency:** the contact form POSTs to `/contact_form_handler.php`, which lives on the hosting server, not in this repo. If you migrate hosts, migrate that file too.
 
-Hosting must serve `dist/404.html` for unknown paths and serve each route's `index.html` (standard static hosting works because routes are prerendered as directories).
+## Analytics & Consent
 
-## Analytics & consent
+Google Analytics (G-86MXC8BPTT) loads only after the visitor accepts the cookie banner (`src/components/ConsentBanner.jsx`); consent is stored in `localStorage` under `gb-consent`.
 
-Google Analytics (G-86MXC8BPTT) loads **only after the visitor accepts** the cookie banner (`src/components/ConsentBanner.jsx`); consent is stored in `localStorage` under `gb-consent`.
-
-## Business data checklist (when details change)
+## Business Data Checklist
 
 Phone, addresses, and emails appear in: `src/utils/schemas.js`, `src/components/Contact.jsx`, `src/components/Footer.jsx`, `src/components/WhatsAppButton.jsx`. Update all of them together.
