@@ -8,8 +8,10 @@ export const organizationSchema = {
     "logo": "https://govindubrothers.com/logo.png",
     "sameAs": [
         "https://www.facebook.com/profile.php?id=61567005898127",
-        "https://www.instagram.com/govindubrothersenterprises",
-        "https://www.linkedin.com/company/govindu-brothers-enterprises"
+        "https://www.instagram.com/govindubrothersenterprises/",
+        "https://www.linkedin.com/company/govindu-brothers-enterprises",
+        "https://x.com/GovinduBrothers",
+        "https://www.youtube.com/@GovinduBrothersEnterprises"
     ],
     "contactPoint": {
         "@type": "ContactPoint",

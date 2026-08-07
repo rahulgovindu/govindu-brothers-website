@@ -8,31 +8,31 @@ const Footer = () => {
     {
       name: 'Facebook',
       icon: <Facebook className="h-5 w-5" />,
-      url: 'https://facebook.com/govindubrothers',
+      url: 'https://www.facebook.com/profile.php?id=61567005898127',
       color: 'hover:text-blue-600'
     },
     {
-      name: 'Twitter',
+      name: 'X (Twitter)',
       icon: <Twitter className="h-5 w-5" />,
-      url: 'https://twitter.com/govindubrothers',
+      url: 'https://x.com/GovinduBrothers',
       color: 'hover:text-blue-400'
     },
     {
       name: 'LinkedIn',
       icon: <Linkedin className="h-5 w-5" />,
-      url: 'https://linkedin.com/company/govindu-brothers-enterprises',
+      url: 'https://www.linkedin.com/company/govindu-brothers-enterprises',
       color: 'hover:text-blue-700'
     },
     {
       name: 'Instagram',
       icon: <Instagram className="h-5 w-5" />,
-      url: 'https://instagram.com/govindubrothers',
+      url: 'https://www.instagram.com/govindubrothersenterprises/',
       color: 'hover:text-pink-600'
     },
     {
       name: 'YouTube',
       icon: <Youtube className="h-5 w-5" />,
-      url: 'https://youtube.com/@govindubrothers',
+      url: 'https://www.youtube.com/@GovinduBrothersEnterprises',
       color: 'hover:text-red-600'
     }
   ]
