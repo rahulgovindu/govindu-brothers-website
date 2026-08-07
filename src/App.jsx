@@ -7,6 +7,7 @@ import WhatsAppButton from './components/WhatsAppButton';
 import ScrollToTopButton from './components/ScrollToTopButton';
 import ErrorBoundary from './components/ErrorBoundary';
 import ConsentBanner from './components/ConsentBanner';
+import ScrollToTop from './components/ScrollToTop';
 
 // Lazy load components
 const Home = lazy(() => import('./components/Home'))
@@ -39,6 +40,7 @@ const LoadingSpinner = () => (
 function App() {
   return (
     <Router>
+      <ScrollToTop />
       <div className="flex flex-col min-h-screen">
         <a
           href="#main-content"
