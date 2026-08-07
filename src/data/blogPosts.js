@@ -6,10 +6,26 @@ export const blogPosts = [
     dateISO: '2026-08-07',
     category: 'Trade Notes',
     author: 'Rahul Govindu, Govindu Brothers Team',
+    image: '/blog-images/gulfood-2026-1.webp',
     keywords: 'Gulfood 2026, Dubai re-export trade, Jebel Ali food imports, UAE rice importers, Indian exporter Dubai, foodstuff trading Dubai, basmati rice UAE',
     summary: 'We attended Gulfood 2026 in Dubai, walked the local wholesale markets, sat with foodstuff traders — and shipped our own container to Dubai. Here is what the re-export capital of the world actually taught us.',
     content: `
-      <p class="lead text-xl text-gray-600 mb-6">Trade data tells you <em>what</em> moves; only the ground tells you <em>why</em>. This year we spent time in Dubai around <strong>Gulfood 2026</strong> — the world's largest annual food trade show — walking the exhibition halls, then the city's wholesale markets, and sitting across the table from the foodstuff traders who actually move product through the Gulf. We came home with relationships, sharper assumptions, and one very concrete outcome: <strong>our own container, shipped to Dubai</strong>.</p>
+      <p class="lead text-xl text-gray-600 mb-6">Trade data tells you <em>what</em> moves; only the ground tells you <em>why</em>. From <strong>26–30 January 2026</strong> we were in Dubai for <strong>Gulfood 2026</strong> — the world's largest annual food trade show, spread this year across the Dubai World Trade Centre and the Dubai Exhibition Centre at Expo City. We walked the halls, then the city's wholesale markets, and sat across the table from the foodstuff traders who actually move product through the Gulf. We came home with relationships, sharper assumptions, and one very concrete outcome: <strong>our own container, shipped to Dubai</strong>.</p>
+
+      <div class="grid md:grid-cols-2 gap-4 my-8">
+        <figure>
+          <img src="/blog-images/gulfood-2026-1.webp" alt="Rahul Govindu outside the Dubai Exhibition Centre at Expo City during Gulfood 2026" loading="lazy" decoding="async" width="1200" height="1600" class="rounded-lg w-full h-auto" />
+          <figcaption class="text-sm text-gray-500 mt-2">At the Dubai Exhibition Centre, Expo City — one of Gulfood 2026's two venues.</figcaption>
+        </figure>
+        <figure>
+          <img src="/blog-images/gulfood-2026-2.webp" alt="Rahul Govindu meeting a representative of the Tanzania Federation of Cooperatives at the Coop Village stand, Gulfood 2026" loading="lazy" decoding="async" width="1200" height="1600" class="rounded-lg w-full h-auto" />
+          <figcaption class="text-sm text-gray-500 mt-2">At Coop Village with the Tanzania Federation of Cooperatives — the Africa corridor was a running theme of our meetings.</figcaption>
+        </figure>
+      </div>
+      <figure class="my-8">
+        <img src="/blog-images/gulfood-2026-3.webp" alt="Rahul Govindu at the India pavilion with APEDA and National Co-operative Exports Limited branding at Gulfood 2026" loading="lazy" decoding="async" width="1200" height="900" class="rounded-lg w-full h-auto" />
+        <figcaption class="text-sm text-gray-500 mt-2">At the India pavilion — APEDA and National Co-operative Exports Limited (NCEL), the official face of Indian agri-exports at Gulfood. As an APEDA-registered exporter, this is our home turf.</figcaption>
+      </figure>
 
       <h2 class="text-3xl font-bold text-brand-green mt-12 mb-6">Dubai Is Not One Market — It Is Twenty</h2>
       <p class="mb-6">The first thing the ground teaches you is that "exporting to the UAE" is a misleading phrase. A meaningful share of what lands in Dubai doesn't stay in Dubai. Foodstuff trading companies buy Indian rice, spices and commodities, then re-route them across the region — to markets that are hard to serve directly. The trader you sit with in Deira may be quoting your rice into three different countries the same week. For a supplier, this changes everything about how you position: you are not pitching one country's consumer preference, you are pitching a <strong>hub business</strong> that values consistency, documentation and speed of response above all.</p>
