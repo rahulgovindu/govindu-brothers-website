@@ -58,11 +58,20 @@ npm run preview    # serve the built dist/ locally
 - `scripts/convert-heic.js` — iPhone HEIC → web WebP: `node scripts/convert-heic.js "<folder>" <prefix>`
 - `public/.htaccess` — Apache config deployed with the site (redirects, caching, security headers; CSP included but commented until tested live)
 
+## Backend (PHP, in-repo)
+
+Two handlers live in `public/` so they ship inside `dist/` and deploy atomically with the site — no separate infrastructure:
+
+- **`contact_form_handler.php`** — enquiry form endpoint. JSON validation with per-field errors, honeypot (silent success for bots), per-IP rate limiting (5/hour, file-based), header-injection stripping, and dual delivery: every enquiry is appended to a web-inaccessible `data/enquiries.jsonl` (source of truth) *and* emailed to the business. The response is flushed to the user before the mail call, so a slow MTA can never stall the UX.
+- **`newsletter_handler.php`** — signup endpoint with the same protections plus subscriber dedupe, persisting to `data/subscribers.jsonl`.
+
+Both degrade gracefully without the `mbstring` extension, skip `mail()` under PHP's CLI dev server for deterministic local testing, and were verified end-to-end (React UI → PHP → log) with Puppeteer against `php -S`.
+
+**Host requirements:** PHP ≥ 8.0 with working `mail()`; `FROM_EMAIL` (noreply@govindubrothers.com) should exist as a domain mailbox for deliverability. Enquiry backups live in `data/enquiries.jsonl` on the server (blocked from web access at two `.htaccess` layers).
+
 ## Deployment
 
-The site is fully static: upload the contents of `dist/` (including the hidden `.htaccess`) to the web host's document root.
-
-**Backend dependency:** the contact form POSTs to `/contact_form_handler.php`, which lives on the hosting server, not in this repo. If you migrate hosts, migrate that file too.
+The site + backend deploy together: upload the contents of `dist/` (including the hidden `.htaccess`) to the web host's document root.
 
 ## Analytics & Consent
 

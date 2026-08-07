@@ -1,9 +1,9 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
 import { Calendar, User, ArrowRight } from 'lucide-react'
 import SEO from './SEO'
+import NewsletterForm from './NewsletterForm'
 import { blogPosts } from '../data/blogPosts'
 
 const categoryColors = {
@@ -136,12 +136,7 @@ const Blog = () => {
               Get new trade notes and market guides in your inbox — no spam, just
               ground-level insight from the markets we work in.
             </p>
-            <Button
-              className="bg-brand-green hover:bg-green-700 text-white"
-              onClick={() => window.location.href = 'mailto:info@govindubrothers.com?subject=Newsletter Subscription'}
-            >
-              Subscribe to Newsletter
-            </Button>
+            <NewsletterForm />
           </div>
         </div>
       </div>

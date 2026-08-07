@@ -67,3 +67,9 @@ ErrorDocument 404 /404.html
 <FilesMatch "\.map$">
   Require all denied
 </FilesMatch>
+
+# Enquiry/subscriber logs are never web-readable (data/.htaccess is the primary
+# guard; this covers hosts that ignore nested .htaccess files)
+<FilesMatch "\.jsonl$">
+  Require all denied
+</FilesMatch>
