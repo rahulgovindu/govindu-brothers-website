@@ -38,8 +38,25 @@ export const blogPosts = [
         <li><strong>Documentation discipline.</strong> Re-exporters live and die on clean paperwork, because their onward buyers and banks scrutinize every certificate. A supplier whose documents clear without queries becomes a habit.</li>
       </ul>
 
-      <h2 class="text-3xl font-bold text-brand-green mt-12 mb-6">From Learning to Shipping</h2>
-      <p class="mb-6">Market visits are only worth what you do afterwards. Following the connections made around Gulfood and in Dubai's wholesale trade, we moved from conversation to commerce: <strong>a Govindu Brothers container is now on the water to Dubai</strong>. It is the first of what we intend to be a standing Gulf program — built on the exact lessons above: fast sampling, private-label readiness, Arabic labeling support and bank-clean documents.</p>
+      <h2 class="text-3xl font-bold text-brand-green mt-12 mb-6">From Learning to Shipping: Our First Container to Dubai</h2>
+      <p class="mb-6">Market visits are only worth what you do afterwards. Following the connections made around Gulfood and in Dubai's wholesale trade, we moved from conversation to commerce: <strong>our first container to Dubai — farm-fresh green chillies</strong>, graded and packed into branded cartons, palletized in cold storage, and loaded into a temperature-controlled reefer container. Fresh produce is the hardest cargo to get right: the cold chain cannot break from packhouse to port to souk. Choosing it as our first Dubai shipment was deliberate — if you can deliver fresh green chilli in condition, dry cargo is easy.</p>
+
+      <div class="grid md:grid-cols-2 gap-4 my-8">
+        <figure>
+          <img src="/blog-images/dubai-container-2.webp" alt="Palletized cartons of farm-fresh green chillies being loaded inside a refrigerated container" loading="lazy" decoding="async" width="1200" height="900" class="rounded-lg w-full h-auto" />
+          <figcaption class="text-sm text-gray-500 mt-2">Inside the reefer: palletized green chilli cartons being stuffed for Dubai.</figcaption>
+        </figure>
+        <figure>
+          <img src="/blog-images/dubai-container-3.webp" alt="Rahul Govindu in the cold storage facility with pallets of green chilli cartons staged for export" loading="lazy" decoding="async" width="1200" height="900" class="rounded-lg w-full h-auto" />
+          <figcaption class="text-sm text-gray-500 mt-2">In the cold store with the consignment, staged and pre-cooled before stuffing.</figcaption>
+        </figure>
+      </div>
+      <figure class="my-8">
+        <img src="/blog-images/dubai-container-1.webp" alt="Refrigerated export container on a truck ready to depart for the port" loading="lazy" decoding="async" width="1200" height="900" class="rounded-lg w-full h-auto" />
+        <figcaption class="text-sm text-gray-500 mt-2">The reefer on the road — cold chain unbroken from packhouse to port.</figcaption>
+      </figure>
+
+      <p class="mb-6">This is the first of what we intend to be a standing Gulf program — built on the exact lessons above: fast sampling, private-label readiness, Arabic labeling support and bank-clean documents.</p>
 
       <h2 class="text-3xl font-bold text-brand-green mt-12 mb-6">What This Means If You Buy Through Dubai</h2>
       <p class="mb-6">If you are a foodstuff trader, re-exporter or distributor working through the UAE: we understand your model, because we have sat in your offices and walked your markets. We supply <a href="/basmati-rice" class="text-brand-green underline">basmati</a> (steam and sella), <a href="/parboiled-rice" class="text-brand-green underline">parboiled rice</a> and <a href="/red-chilli" class="text-brand-green underline">red chillies</a> with the sampling speed and documentation discipline the hub trade demands — and we respond on WhatsApp, in English and Arabic.</p>
