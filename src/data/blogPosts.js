@@ -1,9 +1,57 @@
 export const blogPosts = [
   {
+    id: 'gulfood-2026-dubai-re-export-trade-notes',
+    title: 'Gulfood 2026 & the Dubai Re-Export Trade: What We Learned on the Ground',
+    date: 'January 29, 2026',
+    dateISO: '2026-01-29',
+    category: 'Trade Notes',
+    author: 'Rahul Govindu, Govindu Brothers Team',
+    image: '/blog-images/gulfood-2026-1.webp',
+    keywords: 'Gulfood 2026, Dubai re-export trade, Jebel Ali food imports, UAE rice importers, Indian exporter Dubai, foodstuff trading Dubai, basmati rice UAE',
+    summary: 'We attended Gulfood 2026 in Dubai, walked the local wholesale markets, sat with foodstuff traders — and shipped our own container to Dubai. Here is what the re-export capital of the world actually taught us.',
+    content: `
+      <p class="lead text-xl text-gray-600 mb-6">Trade data tells you <em>what</em> moves; only the ground tells you <em>why</em>. From <strong>26–30 January 2026</strong> we were in Dubai for <strong>Gulfood 2026</strong> — the world's largest annual food trade show, spread this year across the Dubai World Trade Centre and the Dubai Exhibition Centre at Expo City. We walked the halls, then the city's wholesale markets, and sat across the table from the foodstuff traders who actually move product through the Gulf. We came home with relationships, sharper assumptions, and one very concrete outcome: <strong>our own container, shipped to Dubai</strong>.</p>
+
+      <div class="grid md:grid-cols-2 gap-4 my-8">
+        <figure>
+          <img src="/blog-images/gulfood-2026-1.webp" alt="Rahul Govindu outside the Dubai Exhibition Centre at Expo City during Gulfood 2026" loading="lazy" decoding="async" width="1200" height="1600" class="rounded-lg w-full h-auto" />
+          <figcaption class="text-sm text-gray-500 mt-2">At the Dubai Exhibition Centre, Expo City — one of Gulfood 2026's two venues.</figcaption>
+        </figure>
+        <figure>
+          <img src="/blog-images/gulfood-2026-2.webp" alt="Rahul Govindu meeting a representative of the Tanzania Federation of Cooperatives at the Coop Village stand, Gulfood 2026" loading="lazy" decoding="async" width="1200" height="1600" class="rounded-lg w-full h-auto" />
+          <figcaption class="text-sm text-gray-500 mt-2">At Coop Village with the Tanzania Federation of Cooperatives — the Africa corridor was a running theme of our meetings.</figcaption>
+        </figure>
+      </div>
+      <figure class="my-8">
+        <img src="/blog-images/gulfood-2026-3.webp" alt="Rahul Govindu at the India pavilion with APEDA and National Co-operative Exports Limited branding at Gulfood 2026" loading="lazy" decoding="async" width="1200" height="900" class="rounded-lg w-full h-auto" />
+        <figcaption class="text-sm text-gray-500 mt-2">At the India pavilion — APEDA and National Co-operative Exports Limited (NCEL), the official face of Indian agri-exports at Gulfood. As an APEDA-registered exporter, this is our home turf.</figcaption>
+      </figure>
+
+      <h2 class="text-3xl font-bold text-brand-green mt-12 mb-6">Dubai Is Not One Market — It Is Twenty</h2>
+      <p class="mb-6">The first thing the ground teaches you is that "exporting to the UAE" is a misleading phrase. A meaningful share of what lands in Dubai doesn't stay in Dubai. Foodstuff trading companies buy Indian rice, spices and commodities, then re-route them across the region — to markets that are hard to serve directly. The trader you sit with in Deira may be quoting your rice into three different countries the same week. For a supplier, this changes everything about how you position: you are not pitching one country's consumer preference, you are pitching a <strong>hub business</strong> that values consistency, documentation and speed of response above all.</p>
+
+      <h2 class="text-3xl font-bold text-brand-green mt-12 mb-6">What Gulf Traders Actually Ask For</h2>
+      <ul class="list-disc pl-6 space-y-3 mb-8">
+        <li><strong>Samples first, always.</strong> Nobody in the Gulf trade buys from a PDF. Deals begin when a physical sample matches a physical counter-sample — and the supplier who couriers samples fastest is often the one who gets the trial order.</li>
+        <li><strong>Private label capability.</strong> The question is rarely "what is your brand?" — it is "can you pack <em>my</em> brand, with compliant Arabic labels, reliably?" Own-brand packing is the entry ticket, not a bonus.</li>
+        <li><strong>WhatsApp is the trade floor.</strong> Quotations, counter-offers, photos of lots, shipment updates — the Gulf commodity trade runs on WhatsApp at a speed email cannot match. If you respond in hours instead of minutes, you are already second in line.</li>
+        <li><strong>Documentation discipline.</strong> Re-exporters live and die on clean paperwork, because their onward buyers and banks scrutinize every certificate. A supplier whose documents clear without queries becomes a habit.</li>
+      </ul>
+
+      <h2 class="text-3xl font-bold text-brand-green mt-12 mb-6">From Learning to Shipping</h2>
+      <p class="mb-6">Market visits are only worth what you do afterwards. Following the connections made around Gulfood and in Dubai's wholesale trade, we moved from conversation to commerce: <strong>our first container to Dubai — a reefer of farm-fresh green chillies</strong>. That shipment has its own story, told in full here: <a href="/blog/first-container-dubai-green-chilli-export" class="text-brand-green underline">Our First Container to Dubai: Farm-Fresh Green Chillies, Cold Chain Unbroken</a>. It is the first of what we intend to be a standing Gulf program — built on the exact lessons above: fast sampling, private-label readiness, Arabic labeling support and bank-clean documents.</p>
+
+      <h2 class="text-3xl font-bold text-brand-green mt-12 mb-6">What This Means If You Buy Through Dubai</h2>
+      <p class="mb-6">If you are a foodstuff trader, re-exporter or distributor working through the UAE: we understand your model, because we have sat in your offices and walked your markets. We supply <a href="/basmati-rice" class="text-brand-green underline">basmati</a> (steam and sella), <a href="/parboiled-rice" class="text-brand-green underline">parboiled rice</a> and <a href="/red-chilli" class="text-brand-green underline">red chillies</a> with the sampling speed and documentation discipline the hub trade demands — and we respond on WhatsApp, in English and Arabic.</p>
+
+      <p>See how we handle <a href="/export-markets" class="text-brand-green underline">GCC compliance — SFDA, Halal and Arabic labelling</a> — or send us an enquiry and test our response time yourself.</p>
+    `
+  },
+  {
     id: 'first-container-dubai-green-chilli-export',
     title: 'Our First Container to Dubai: Farm-Fresh Green Chillies, Cold Chain Unbroken',
-    date: 'August 7, 2026',
-    dateISO: '2026-08-07',
+    date: 'March 20, 2026',
+    dateISO: '2026-03-20',
     category: 'Milestones',
     author: 'Rahul Govindu, Govindu Brothers Team',
     image: '/blog-images/dubai-container-3.webp',
@@ -50,58 +98,10 @@ export const blogPosts = [
     `
   },
   {
-    id: 'gulfood-2026-dubai-re-export-trade-notes',
-    title: 'Gulfood 2026 & the Dubai Re-Export Trade: What We Learned on the Ground',
-    date: 'August 7, 2026',
-    dateISO: '2026-08-07',
-    category: 'Trade Notes',
-    author: 'Rahul Govindu, Govindu Brothers Team',
-    image: '/blog-images/gulfood-2026-1.webp',
-    keywords: 'Gulfood 2026, Dubai re-export trade, Jebel Ali food imports, UAE rice importers, Indian exporter Dubai, foodstuff trading Dubai, basmati rice UAE',
-    summary: 'We attended Gulfood 2026 in Dubai, walked the local wholesale markets, sat with foodstuff traders — and shipped our own container to Dubai. Here is what the re-export capital of the world actually taught us.',
-    content: `
-      <p class="lead text-xl text-gray-600 mb-6">Trade data tells you <em>what</em> moves; only the ground tells you <em>why</em>. From <strong>26–30 January 2026</strong> we were in Dubai for <strong>Gulfood 2026</strong> — the world's largest annual food trade show, spread this year across the Dubai World Trade Centre and the Dubai Exhibition Centre at Expo City. We walked the halls, then the city's wholesale markets, and sat across the table from the foodstuff traders who actually move product through the Gulf. We came home with relationships, sharper assumptions, and one very concrete outcome: <strong>our own container, shipped to Dubai</strong>.</p>
-
-      <div class="grid md:grid-cols-2 gap-4 my-8">
-        <figure>
-          <img src="/blog-images/gulfood-2026-1.webp" alt="Rahul Govindu outside the Dubai Exhibition Centre at Expo City during Gulfood 2026" loading="lazy" decoding="async" width="1200" height="1600" class="rounded-lg w-full h-auto" />
-          <figcaption class="text-sm text-gray-500 mt-2">At the Dubai Exhibition Centre, Expo City — one of Gulfood 2026's two venues.</figcaption>
-        </figure>
-        <figure>
-          <img src="/blog-images/gulfood-2026-2.webp" alt="Rahul Govindu meeting a representative of the Tanzania Federation of Cooperatives at the Coop Village stand, Gulfood 2026" loading="lazy" decoding="async" width="1200" height="1600" class="rounded-lg w-full h-auto" />
-          <figcaption class="text-sm text-gray-500 mt-2">At Coop Village with the Tanzania Federation of Cooperatives — the Africa corridor was a running theme of our meetings.</figcaption>
-        </figure>
-      </div>
-      <figure class="my-8">
-        <img src="/blog-images/gulfood-2026-3.webp" alt="Rahul Govindu at the India pavilion with APEDA and National Co-operative Exports Limited branding at Gulfood 2026" loading="lazy" decoding="async" width="1200" height="900" class="rounded-lg w-full h-auto" />
-        <figcaption class="text-sm text-gray-500 mt-2">At the India pavilion — APEDA and National Co-operative Exports Limited (NCEL), the official face of Indian agri-exports at Gulfood. As an APEDA-registered exporter, this is our home turf.</figcaption>
-      </figure>
-
-      <h2 class="text-3xl font-bold text-brand-green mt-12 mb-6">Dubai Is Not One Market — It Is Twenty</h2>
-      <p class="mb-6">The first thing the ground teaches you is that "exporting to the UAE" is a misleading phrase. A meaningful share of what lands in Dubai doesn't stay in Dubai. Foodstuff trading companies buy Indian rice, spices and commodities, then re-route them across the region — to markets that are hard to serve directly. The trader you sit with in Deira may be quoting your rice into three different countries the same week. For a supplier, this changes everything about how you position: you are not pitching one country's consumer preference, you are pitching a <strong>hub business</strong> that values consistency, documentation and speed of response above all.</p>
-
-      <h2 class="text-3xl font-bold text-brand-green mt-12 mb-6">What Gulf Traders Actually Ask For</h2>
-      <ul class="list-disc pl-6 space-y-3 mb-8">
-        <li><strong>Samples first, always.</strong> Nobody in the Gulf trade buys from a PDF. Deals begin when a physical sample matches a physical counter-sample — and the supplier who couriers samples fastest is often the one who gets the trial order.</li>
-        <li><strong>Private label capability.</strong> The question is rarely "what is your brand?" — it is "can you pack <em>my</em> brand, with compliant Arabic labels, reliably?" Own-brand packing is the entry ticket, not a bonus.</li>
-        <li><strong>WhatsApp is the trade floor.</strong> Quotations, counter-offers, photos of lots, shipment updates — the Gulf commodity trade runs on WhatsApp at a speed email cannot match. If you respond in hours instead of minutes, you are already second in line.</li>
-        <li><strong>Documentation discipline.</strong> Re-exporters live and die on clean paperwork, because their onward buyers and banks scrutinize every certificate. A supplier whose documents clear without queries becomes a habit.</li>
-      </ul>
-
-      <h2 class="text-3xl font-bold text-brand-green mt-12 mb-6">From Learning to Shipping</h2>
-      <p class="mb-6">Market visits are only worth what you do afterwards. Following the connections made around Gulfood and in Dubai's wholesale trade, we moved from conversation to commerce: <strong>our first container to Dubai — a reefer of farm-fresh green chillies</strong>. That shipment has its own story, told in full here: <a href="/blog/first-container-dubai-green-chilli-export" class="text-brand-green underline">Our First Container to Dubai: Farm-Fresh Green Chillies, Cold Chain Unbroken</a>. It is the first of what we intend to be a standing Gulf program — built on the exact lessons above: fast sampling, private-label readiness, Arabic labeling support and bank-clean documents.</p>
-
-      <h2 class="text-3xl font-bold text-brand-green mt-12 mb-6">What This Means If You Buy Through Dubai</h2>
-      <p class="mb-6">If you are a foodstuff trader, re-exporter or distributor working through the UAE: we understand your model, because we have sat in your offices and walked your markets. We supply <a href="/basmati-rice" class="text-brand-green underline">basmati</a> (steam and sella), <a href="/parboiled-rice" class="text-brand-green underline">parboiled rice</a> and <a href="/red-chilli" class="text-brand-green underline">red chillies</a> with the sampling speed and documentation discipline the hub trade demands — and we respond on WhatsApp, in English and Arabic.</p>
-
-      <p>See how we handle <a href="/export-markets" class="text-brand-green underline">GCC compliance — SFDA, Halal and Arabic labelling</a> — or send us an enquiry and test our response time yourself.</p>
-    `
-  },
-  {
     id: 'pettah-market-colombo-india-sri-lanka-trade',
     title: 'Inside Pettah Market, Colombo: Ground Notes on the India–Sri Lanka Rice & Chilli Trade',
-    date: 'August 7, 2026',
-    dateISO: '2026-08-07',
+    date: 'March 10, 2026',
+    dateISO: '2026-03-10',
     category: 'Trade Notes',
     author: 'Rahul Govindu, Govindu Brothers Team',
     image: '/blog-images/pettah-4.webp',
