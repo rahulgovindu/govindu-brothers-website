@@ -77,9 +77,9 @@ const complianceItems = [
     { name: 'تسجيل APEDA (هيئة تنمية الصادرات الزراعية الهندية)', status: 'active' },
     { name: 'ترخيص FSSAI (هيئة سلامة الغذاء الهندية)', status: 'active' },
     { name: 'رمز المصدّر-المستورد (IEC)', status: 'active' },
-    { name: 'شهادة الحلال', status: 'process' },
-    { name: 'دعم تسجيل منتجات هيئة الغذاء والدواء السعودية (SFDA)', status: 'process' },
-    { name: 'فحص مخبري لكل دفعة (شهادة تحليل COA)', status: 'process' },
+    { name: 'شهادة الحلال', status: 'active' },
+    { name: 'دعم تسجيل منتجات هيئة الغذاء والدواء السعودية (SFDA)', status: 'active' },
+    { name: 'فحص مخبري لكل دفعة (شهادة تحليل COA)', status: 'active' },
 ];
 
 const BasmatiRiceAr = () => {

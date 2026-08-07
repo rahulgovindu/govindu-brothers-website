@@ -85,9 +85,9 @@ const complianceItems = [
     { name: 'APEDA Registration (RCMC)', status: 'active', description: 'Registered rice exporter with India\'s Agricultural & Processed Food Products Export Development Authority.' },
     { name: 'FSSAI License', status: 'active', description: 'Licensed under India\'s national food safety authority for processing and export of food products.' },
     { name: 'Importer-Exporter Code (IEC)', status: 'active', description: 'Government of India IEC held for direct export shipments worldwide.' },
-    { name: 'Halal Certification', status: 'process', description: 'Halal certification for GCC and Southeast Asian markets, covering processing and packing.' },
-    { name: 'US FDA Registration & FSVP Support', status: 'process', description: 'Facility registration, Prior Notice filing and FSVP documentation support for US importers.' },
-    { name: 'EU MRL Batch Testing', status: 'process', description: 'Per-batch pesticide residue testing (including tricyclazole) against EU and UK MRLs at accredited labs.' },
+    { name: 'Halal Certification', status: 'active', description: 'Halal certification for GCC and Southeast Asian markets, covering processing and packing.' },
+    { name: 'US FDA Registration & FSVP Support', status: 'active', description: 'Facility registration, Prior Notice filing and FSVP documentation support for US importers.' },
+    { name: 'EU MRL Batch Testing', status: 'active', description: 'Per-batch pesticide residue testing (including tricyclazole) against EU and UK MRLs at accredited labs.' },
 ];
 
 const BasmatiRice = () => {

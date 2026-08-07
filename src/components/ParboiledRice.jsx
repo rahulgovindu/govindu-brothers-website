@@ -78,8 +78,8 @@ const complianceItems = [
     { name: 'FSSAI License', status: 'active', description: 'Licensed under India\'s national food safety authority for processing and export of food products.' },
     { name: 'Importer-Exporter Code (IEC)', status: 'active', description: 'Government of India IEC held for direct export shipments worldwide.' },
     { name: 'Phytosanitary & Fumigation', status: 'active', description: 'Phytosanitary certificate and fumigation (per destination regulation) arranged for every shipment.' },
-    { name: 'Halal Certification', status: 'process', description: 'Halal certification covering processing and packing for Gulf and Southeast Asian buyers.' },
-    { name: 'Pre-Shipment Inspection', status: 'process', description: 'Standing arrangements with SGS / Intertek / Bureau Veritas for buyer-nominated PSI at load port.' },
+    { name: 'Halal Certification', status: 'active', description: 'Halal certification covering processing and packing for Gulf and Southeast Asian buyers.' },
+    { name: 'Pre-Shipment Inspection', status: 'active', description: 'Standing arrangements with SGS / Intertek / Bureau Veritas for buyer-nominated PSI at load port.' },
 ];
 
 const ParboiledRice = () => {

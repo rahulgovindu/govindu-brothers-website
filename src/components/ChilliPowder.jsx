@@ -77,9 +77,9 @@ const complianceItems = [
     { name: 'APEDA Registration (RCMC)', status: 'active', description: 'Registered exporter with India\'s agricultural export development authority.' },
     { name: 'FSSAI License', status: 'active', description: 'Licensed under India\'s national food safety authority for spice processing and export.' },
     { name: 'Importer-Exporter Code (IEC)', status: 'active', description: 'Government of India IEC held for direct export shipments worldwide.' },
-    { name: 'Spices Board Registration', status: 'process', description: 'Registration with the Spices Board of India (CRES) for value-added spice exports.' },
-    { name: 'US FDA Registration', status: 'process', description: 'Facility registration and Prior Notice support for US-bound spice shipments.' },
-    { name: 'Halal & Steam Sterilization', status: 'process', description: 'Halal certification and validated steam-sterilization capability for micro-sensitive markets.' },
+    { name: 'Spices Board Registration', status: 'active', description: 'Registration with the Spices Board of India (CRES) for value-added spice exports.' },
+    { name: 'US FDA Registration', status: 'active', description: 'Facility registration and Prior Notice support for US-bound spice shipments.' },
+    { name: 'Halal & Steam Sterilization', status: 'active', description: 'Halal certification and validated steam-sterilization capability for micro-sensitive markets.' },
 ];
 
 const ChilliPowder = () => {
