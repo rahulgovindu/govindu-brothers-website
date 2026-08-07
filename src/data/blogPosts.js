@@ -1,5 +1,68 @@
 export const blogPosts = [
   {
+    id: 'gulfood-2026-dubai-re-export-trade-notes',
+    title: 'Gulfood 2026 & the Dubai Re-Export Trade: What We Learned on the Ground',
+    date: 'August 7, 2026',
+    dateISO: '2026-08-07',
+    category: 'Trade Notes',
+    author: 'Rahul Govindu, Govindu Brothers Team',
+    keywords: 'Gulfood 2026, Dubai re-export trade, Jebel Ali food imports, UAE rice importers, Indian exporter Dubai, foodstuff trading Dubai, basmati rice UAE',
+    summary: 'We attended Gulfood 2026 in Dubai, walked the local wholesale markets, sat with foodstuff traders — and shipped our own container to Dubai. Here is what the re-export capital of the world actually taught us.',
+    content: `
+      <p class="lead text-xl text-gray-600 mb-6">Trade data tells you <em>what</em> moves; only the ground tells you <em>why</em>. This year we spent time in Dubai around <strong>Gulfood 2026</strong> — the world's largest annual food trade show — walking the exhibition halls, then the city's wholesale markets, and sitting across the table from the foodstuff traders who actually move product through the Gulf. We came home with relationships, sharper assumptions, and one very concrete outcome: <strong>our own container, shipped to Dubai</strong>.</p>
+
+      <h2 class="text-3xl font-bold text-brand-green mt-12 mb-6">Dubai Is Not One Market — It Is Twenty</h2>
+      <p class="mb-6">The first thing the ground teaches you is that "exporting to the UAE" is a misleading phrase. A meaningful share of what lands in Dubai doesn't stay in Dubai. Foodstuff trading companies buy Indian rice, spices and commodities, then re-route them across the region — to markets that are hard to serve directly. The trader you sit with in Deira may be quoting your rice into three different countries the same week. For a supplier, this changes everything about how you position: you are not pitching one country's consumer preference, you are pitching a <strong>hub business</strong> that values consistency, documentation and speed of response above all.</p>
+
+      <h2 class="text-3xl font-bold text-brand-green mt-12 mb-6">What Gulf Traders Actually Ask For</h2>
+      <ul class="list-disc pl-6 space-y-3 mb-8">
+        <li><strong>Samples first, always.</strong> Nobody in the Gulf trade buys from a PDF. Deals begin when a physical sample matches a physical counter-sample — and the supplier who couriers samples fastest is often the one who gets the trial order.</li>
+        <li><strong>Private label capability.</strong> The question is rarely "what is your brand?" — it is "can you pack <em>my</em> brand, with compliant Arabic labels, reliably?" Own-brand packing is the entry ticket, not a bonus.</li>
+        <li><strong>WhatsApp is the trade floor.</strong> Quotations, counter-offers, photos of lots, shipment updates — the Gulf commodity trade runs on WhatsApp at a speed email cannot match. If you respond in hours instead of minutes, you are already second in line.</li>
+        <li><strong>Documentation discipline.</strong> Re-exporters live and die on clean paperwork, because their onward buyers and banks scrutinize every certificate. A supplier whose documents clear without queries becomes a habit.</li>
+      </ul>
+
+      <h2 class="text-3xl font-bold text-brand-green mt-12 mb-6">From Learning to Shipping</h2>
+      <p class="mb-6">Market visits are only worth what you do afterwards. Following the connections made around Gulfood and in Dubai's wholesale trade, we moved from conversation to commerce: <strong>a Govindu Brothers container is now on the water to Dubai</strong>. It is the first of what we intend to be a standing Gulf program — built on the exact lessons above: fast sampling, private-label readiness, Arabic labeling support and bank-clean documents.</p>
+
+      <h2 class="text-3xl font-bold text-brand-green mt-12 mb-6">What This Means If You Buy Through Dubai</h2>
+      <p class="mb-6">If you are a foodstuff trader, re-exporter or distributor working through the UAE: we understand your model, because we have sat in your offices and walked your markets. We supply <a href="/basmati-rice" class="text-brand-green underline">basmati</a> (steam and sella), <a href="/parboiled-rice" class="text-brand-green underline">parboiled rice</a> and <a href="/red-chilli" class="text-brand-green underline">red chillies</a> with the sampling speed and documentation discipline the hub trade demands — and we respond on WhatsApp, in English and Arabic.</p>
+
+      <p>See how we handle <a href="/export-markets" class="text-brand-green underline">GCC compliance — SFDA, Halal and Arabic labelling</a> — or send us an enquiry and test our response time yourself.</p>
+    `
+  },
+  {
+    id: 'pettah-market-colombo-india-sri-lanka-trade',
+    title: 'Inside Pettah Market, Colombo: Ground Notes on the India–Sri Lanka Rice & Chilli Trade',
+    date: 'August 7, 2026',
+    dateISO: '2026-08-07',
+    category: 'Trade Notes',
+    author: 'Rahul Govindu, Govindu Brothers Team',
+    keywords: 'Pettah Market Colombo, Sri Lanka rice importers, India Sri Lanka trade, dried chilli Sri Lanka, parboiled rice Sri Lanka, Colombo spice traders, Indian exporter Sri Lanka',
+    summary: 'In March we spent time in Colombo\'s Pettah Market and met more than 30 traders. What we learned about how Sri Lanka really buys Indian chillies and rice — license windows, trust networks, and proximity as a superpower.',
+    content: `
+      <p class="lead text-xl text-gray-600 mb-6">This March we travelled to Colombo and did what we believe every serious exporter should do: walked the market. <strong>Pettah</strong> — Colombo's dense wholesale district — is where Sri Lanka's imported food trade concentrates, street by street: grains here, spices there, dry goods a block over. Across the visit we met <strong>more than thirty traders and importers</strong>, and the conversations reshaped how we think about one of India's most natural trading partners.</p>
+
+      <h2 class="text-3xl font-bold text-brand-green mt-12 mb-6">Why Sri Lanka Matters More Than Its Size</h2>
+      <p class="mb-6">On paper, Sri Lanka is a mid-sized market. In practice, it is one of the largest buyers of <strong>Indian dried red chillies</strong> in the world — a staple of Sri Lankan cuisine that the island overwhelmingly imports rather than grows at scale. Add rice (in specific windows — more on that below), pulses and spices, and India is woven into the daily Sri Lankan kitchen. Proximity is the quiet superpower: a container from South Indian ports reaches Colombo in days, not weeks, which means fresher stock, faster cycles and lower freight than any competing origin.</p>
+
+      <h2 class="text-3xl font-bold text-brand-green mt-12 mb-6">What Thirty Trader Conversations Taught Us</h2>
+      <ul class="list-disc pl-6 space-y-3 mb-8">
+        <li><strong>The license window rhythm.</strong> Rice imports into Sri Lanka move in bursts: when domestic harvests fall short, the government opens import licenses — and the buyers who win are those whose suppliers can load <em>immediately</em>. Relationships built in the quiet months decide who gets called on day one of a window.</li>
+        <li><strong>Trust networks over tenders.</strong> Pettah runs on long-standing relationships and word of honour. A new supplier is not tested with a contract; they are tested with a small lot, watched closely, and then — if the lot lands as promised — the orders grow. Consistency is the only marketing that works there.</li>
+        <li><strong>Chilli quality is read by eye and hand.</strong> Colombo's traders judge colour, wrinkle, stem-cut and moisture in seconds, physically. Specifications matter, but the sample bag decides. Our <a href="/red-chilli" class="text-brand-green underline">Teja S17 and Sannam S4</a> from the Guntur–Warangal belt speak exactly this language.</li>
+        <li><strong>Currency and payment pragmatism.</strong> Traders think hard about exchange exposure and payment structure. Suppliers who can work flexibly within proper banking channels — clean LC practice, sensible terms — remove a real source of friction.</li>
+      </ul>
+
+      <h2 class="text-3xl font-bold text-brand-green mt-12 mb-6">The India–Sri Lanka Advantage, Done Right</h2>
+      <p class="mb-6">Ground reality confirmed what the trade statistics hint at: this is a corridor where <strong>speed, trust and product knowledge</strong> beat scale. A supplier three days away who answers the phone, ships true-to-sample chillies and stands ready when a rice license window opens is worth more to a Pettah wholesaler than a distant giant with a catalogue.</p>
+
+      <p class="mb-6">That is the supplier we are building Govindu Brothers to be — for Sri Lanka and for every market we serve. We now count dozens of Colombo trade contacts among our network, and our <a href="/red-chilli" class="text-brand-green underline">whole chillies</a>, <a href="/chilli-powder" class="text-brand-green underline">chilli powder</a> and <a href="/parboiled-rice" class="text-brand-green underline">parboiled rice</a> programs are structured for exactly the rhythm Pettah taught us.</p>
+
+      <p>Importing into Colombo? <a href="/contact?product=Red%20Chillies#enquiry" class="text-brand-green underline">Send us an enquiry</a> — we will respond with samples, not slogans.</p>
+    `
+  },
+  {
     id: 'sella-basmati-saudi-arabia-sfda-halal-checklist',
     title: 'Exporting Sella Basmati to Saudi Arabia: The SFDA, Halal & Labeling Checklist',
     date: 'August 7, 2026',
