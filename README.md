@@ -26,6 +26,8 @@ npm run preview    # serve the built dist/ locally
 - `src/data/blogPosts.js` — blog content (id, title, dates, HTML body). Adding a post here automatically adds its route, sitemap entry, and prerendered page.
 - `src/routes.js` — **single source of truth for routes.** Consumed by App.jsx, the sitemap generator, and the prerenderer. Add new pages here.
 - `src/utils/schemas.js` — schema.org Organization data. Keep the phone/address here in sync with Contact.jsx and Footer.jsx (NAP consistency matters for SEO).
+- `scripts/validate-data.js` — runs first in every build; fails the build on invalid blog/route data or routes.js ↔ App.jsx drift (`npm run validate` to run standalone)
+- `public/.htaccess` — Apache config deployed with the site: HTTPS/non-www redirects, caching, security headers. The CSP header inside is commented out — test on the live site before enabling it.
 - `scripts/generate-sitemap.js` — writes `dist/sitemap.xml` from routes + blog posts (runs during build)
 - `scripts/prerender.js` — starts `vite preview`, renders every route with Puppeteer, saves static HTML into `dist/`
 - `scripts/optimize-images.js` — one-off/maintenance script; recompresses oversized images in `src/assets/` and `public/` in place (run after adding new images)
