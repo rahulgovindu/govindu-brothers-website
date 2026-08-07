@@ -181,14 +181,29 @@ const About = () => {
                     Engineering and a postgraduate degree in Political Science & International Relations.
                   </p>
                   <p>
-                    Having spent several years preparing for India's premier civil services and
-                    mentoring aspirants as a faculty member, he transitioned into entrepreneurship
-                    with a vision to make a real-world impact.
+                    Over six years of preparing for India's premier civil services — where
+                    agricultural trade and international relations were his areas of deep study —
+                    and mentoring aspirants as a faculty member, he built the knowledge base this
+                    company now runs on. Agricultural trade went from his examination syllabus to
+                    his business plan.
                   </p>
                   <p>
                     Through Govindu Brothers Enterprises, he strives to bridge the gap between
                     Indian producers and global markets by ensuring quality, transparency, and
                     sustainable value chains.
+                  </p>
+                  <p>
+                    He is also the founder of{' '}
+                    <a
+                      href="https://www.thewayforward.in/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-brand-green underline font-medium"
+                    >
+                      The Way Forward
+                    </a>
+                    , a platform helping India's government-exam aspirants rebuild their careers —
+                    the same discipline that built this company, paid forward.
                   </p>
                 </div>
 
