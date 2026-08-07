@@ -1,152 +1,147 @@
 import React from 'react'
-import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card'
+import { Link } from 'react-router-dom'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
-// import { Badge } from '@/components/ui/badge' // Badge is causing a crash
-import { Calendar, User, ArrowRight, BookOpen, TrendingUp, Globe, Clock, Sprout } from 'lucide-react'
+import { Calendar, User, ArrowRight } from 'lucide-react'
 import SEO from './SEO'
+import { blogPosts } from '../data/blogPosts'
+
+const categoryColors = {
+  'Milestones': 'bg-green-100 text-green-800',
+  'Trade Notes': 'bg-amber-100 text-amber-800',
+  'Market Guide': 'bg-blue-100 text-blue-800',
+  'Market Insight': 'bg-purple-100 text-purple-800',
+  'Product Spotlight': 'bg-red-100 text-red-800',
+  'Seasonal Exports': 'bg-orange-100 text-orange-800',
+  'Staple Foods': 'bg-teal-100 text-teal-800',
+}
+
+const getCategoryColor = (category) =>
+  categoryColors[category] || 'bg-gray-100 text-gray-800'
 
 const Blog = () => {
-  const upcomingTopics = [
-    {
-      title: 'Red Chilli Export: Guntur Teja & Sannam S4',
-      category: 'Product Spotlight',
-      description: 'Why India’s Guntur chillies rule the global spice market.',
-      estimatedDate: 'Coming Soon'
-    },
-    {
-      title: 'The King of Fruits: Indian Mango Exports',
-      category: 'Seasonal Exports',
-      description: 'Delivering Alphonso, Kesar, and Banginapalli mangoes to the world.',
-      estimatedDate: 'Coming Soon'
-    },
-    {
-      title: 'Premium Rice Sourcing: Basmati & Sona Masoori',
-      category: 'Staple Foods',
-      description: 'Sourcing the finest grain quality for international markets.',
-      estimatedDate: 'Coming Soon'
-    }
-  ]
-
-  const categories = [
-    { name: 'Product Spotlight', icon: <Sprout className="h-5 w-5" />, color: 'bg-green-100 text-green-800' },
-    { name: 'Seasonal Exports', icon: <Calendar className="h-5 w-5" />, color: 'bg-orange-100 text-orange-800' },
-    { name: 'Staple Foods', icon: <Globe className="h-5 w-5" />, color: 'bg-blue-100 text-blue-800' },
-    { name: 'Market Analysis', icon: <TrendingUp className="h-5 w-5" />, color: 'bg-purple-100 text-purple-800' },
-  ]
-
-  const getCategoryColor = (category) => {
-    const categoryObj = categories.find(cat => cat.name === category)
-    return categoryObj ? categoryObj.color : 'bg-gray-100 text-gray-800'
-  }
+  const [featured, ...rest] = blogPosts
 
   return (
     <div className="min-h-screen py-16 bg-gray-50">
       <SEO
         title="Blog & Industry Insights"
-        description="Stay updated with the latest trends in agricultural exports. Expert insights on Red Chilli, Mangoes, Rice, and sustainable farming from Govindu Brothers."
-        keywords="agricultural export blog, Red Chilli India, Mango export tips, Basmati Rice export, farming insights, Govindu Brothers blog"
+        description="First-hand trade notes and market guides from Govindu Brothers: Gulfood Dubai, Pettah Market Colombo, our first container milestone, and expert insights on rice, chilli and mango exports from India."
+        keywords="agricultural export blog, Red Chilli India, Gulfood Dubai, Pettah Market Colombo, Basmati Rice export, parboiled rice West Africa, Govindu Brothers blog"
         url="/blog"
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header Section */}
+        {/* Header */}
         <div className="text-center mb-12">
           <h1 className="section-title text-4xl md:text-5xl font-bold mb-4">
             Industry Insights
           </h1>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Deep dives into the world of agricultural exports, market trends, and product expertise.
+            First-hand trade notes from the markets we work in, and practical guides
+            for importers of Indian agricultural products.
           </p>
         </div>
 
-        {/* Coming Soon Section */}
-        <div className="bg-gradient-to-br from-green-50 to-blue-50 rounded-lg p-8 mb-12 text-center">
-          <div className="max-w-3xl mx-auto">
-            <div className="bg-brand-green text-white rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-6">
-              <BookOpen className="h-8 w-8" />
+        {/* Featured post */}
+        <Link to={`/blog/${featured.id}`} className="block group mb-12">
+          <Card className="overflow-hidden shadow-lg hover:shadow-xl transition-shadow border-none">
+            <div className="grid grid-cols-1 lg:grid-cols-2">
+              {featured.image && (
+                <div className="h-64 lg:h-auto overflow-hidden">
+                  <img
+                    src={featured.image}
+                    alt={featured.title}
+                    width="1200"
+                    height="900"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+              )}
+              <div className="p-8 lg:p-10 flex flex-col justify-center">
+                <div className="flex items-center gap-3 mb-4">
+                  <span className={`inline-flex items-center rounded-md px-2.5 py-0.5 text-xs font-medium ${getCategoryColor(featured.category)}`}>
+                    {featured.category}
+                  </span>
+                  <span className="text-sm text-gray-500 flex items-center gap-1">
+                    <Calendar className="h-4 w-4" /> {featured.date}
+                  </span>
+                </div>
+                <h2 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-4 leading-tight group-hover:text-brand-green transition-colors">
+                  {featured.title}
+                </h2>
+                <p className="text-gray-600 mb-6">{featured.summary}</p>
+                <span className="text-brand-green font-semibold flex items-center gap-2">
+                  Read the story <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                </span>
+              </div>
             </div>
-            <h2 className="text-3xl font-bold text-brand-green mb-4">
-              Blog Coming Soon!
-            </h2>
-            <p className="text-lg text-gray-700 mb-6">
-              We're preparing valuable content about agricultural exports, sustainable farming practices,
-              market insights, and industry trends. Our blog will feature expert articles, case studies,
-              and practical guides to help stakeholders in the agricultural sector.
-            </p>
-            <div className="bg-white rounded-lg p-6 shadow-md">
-              <h3 className="text-xl font-semibold text-gray-900 mb-3">
-                Subscribe for Updates
-              </h3>
-              <p className="text-gray-600 mb-4">
-                Be the first to know when we publish new articles and insights.
-              </p>
-              <Button
-                className="bg-brand-green hover:bg-green-700 text-white"
-                onClick={() => window.location.href = 'mailto:info@govindubrothers.com?subject=Blog Subscription'}
-              >
-                <ArrowRight className="mr-2 h-4 w-4" />
-                Subscribe to Updates
-              </Button>
-            </div>
-          </div>
-        </div>
+          </Card>
+        </Link>
 
-        {/* Upcoming Topics Grid */}
-        <div className="mb-12">
-          <div className="text-center mb-8">
-            <h2 className="text-3xl font-bold text-brand-green mb-4">
-              Upcoming Topics
-            </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Here's a preview of the valuable content we're preparing for our readers.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-            {upcomingTopics.map((topic, index) => (
-              <Card key={index} className="flex flex-col hover:shadow-xl transition-shadow border-none shadow-md overflow-hidden h-full">
+        {/* All other posts */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+          {rest.map((post) => (
+            <Link key={post.id} to={`/blog/${post.id}`} className="block group h-full">
+              <Card className="flex flex-col hover:shadow-xl transition-shadow border-none shadow-md overflow-hidden h-full">
+                {post.image && (
+                  <div className="h-44 overflow-hidden">
+                    <img
+                      src={post.image}
+                      alt={post.title}
+                      width="600"
+                      height="400"
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </div>
+                )}
                 <CardHeader>
                   <div className="flex items-center justify-between mb-3">
-                    {/* Workaround: Use span instead of Badge */}
-                    <span className={`inline-flex items-center justify-center rounded-md border px-2 py-0.5 text-xs font-medium w-fit whitespace-nowrap ${getCategoryColor(topic.category)}`}>
-                      {topic.category}
+                    <span className={`inline-flex items-center rounded-md px-2.5 py-0.5 text-xs font-medium ${getCategoryColor(post.category)}`}>
+                      {post.category}
                     </span>
-                    <span className="text-sm text-gray-500 font-medium">
-                      {topic.estimatedDate}
+                    <span className="text-sm text-gray-500 flex items-center gap-1">
+                      <Calendar className="h-3.5 w-3.5" /> {post.date}
                     </span>
                   </div>
-                  <CardTitle className="text-xl font-bold text-gray-900 leading-tight mb-2">
-                    {topic.title}
+                  <CardTitle className="text-xl font-bold text-gray-900 leading-tight group-hover:text-brand-green transition-colors">
+                    {post.title}
                   </CardTitle>
                 </CardHeader>
-
-                <CardContent className="flex-grow">
-                  <p className="text-gray-600">
-                    {topic.description}
-                  </p>
+                <CardContent className="flex-grow flex flex-col">
+                  <p className="text-gray-600 mb-4 flex-grow">{post.summary}</p>
+                  <div className="flex items-center justify-between text-sm text-gray-500">
+                    <span className="flex items-center gap-1">
+                      <User className="h-3.5 w-3.5" /> {post.author.split(',')[0]}
+                    </span>
+                    <span className="text-brand-green font-medium flex items-center gap-1">
+                      Read more <ArrowRight className="h-3.5 w-3.5" />
+                    </span>
+                  </div>
                 </CardContent>
               </Card>
-            ))}
-          </div>
+            </Link>
+          ))}
         </div>
 
-        {/* Newsletter Signup */}
+        {/* Newsletter */}
         <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
           <div className="max-w-4xl mx-auto text-center">
             <h2 className="text-2xl font-bold text-brand-green mb-4">
               Stay Connected
             </h2>
             <p className="text-lg text-gray-700 mb-6">
-              Join our mailing list to receive updates about new blog posts,
-              industry insights, and company news directly in your inbox.
+              Get new trade notes and market guides in your inbox — no spam, just
+              ground-level insight from the markets we work in.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <Button
-                className="bg-brand-green hover:bg-green-700 text-white"
-                onClick={() => window.location.href = 'mailto:info@govindubrothers.com?subject=Newsletter Subscription'}
-              >
-                Subscribe to Newsletter
-              </Button>
-            </div>
+            <Button
+              className="bg-brand-green hover:bg-green-700 text-white"
+              onClick={() => window.location.href = 'mailto:info@govindubrothers.com?subject=Newsletter Subscription'}
+            >
+              Subscribe to Newsletter
+            </Button>
           </div>
         </div>
       </div>
