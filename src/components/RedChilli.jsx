@@ -12,35 +12,131 @@ import sannamS4 from '../assets/sannam-s4.webp';
 import wrinkle273 from '../assets/wrinkle-273.webp';
 import chilli341 from '../assets/chilli-341.webp';
 import SEO from './SEO';
+import { abs, breadcrumb, faqPage, productSchema, ORG_ID, SITE_URL } from '../utils/schemas';
+
+// Kept next to the schema so the markup and the visible FAQ section below can
+// never drift apart — Google requires FAQPage answers to be visible on the page.
+const varieties = [
+    { name: 'Teja S17', shu: '75,000–100,000 SHU', asta: 'ASTA 50–70', form: 'Stem / stemless', image: tejaS17 },
+    { name: 'Sannam S4 / 334', shu: '25,000–35,000 SHU', asta: 'ASTA 40–50', form: 'Stem / stemless', image: sannamS4 },
+    { name: 'Wrinkle 273', shu: '25,000–30,000 SHU', asta: 'ASTA 90–110', form: 'Wrinkled', image: wrinkle273 },
+    { name: '341', shu: '45,000–55,000 SHU', asta: 'ASTA 70–80', form: 'Semi-wrinkled', image: chilli341 },
+];
+
+const faqs = [
+    {
+        question: 'Which red chilli varieties does Govindu Brothers export?',
+        answer:
+            'We export Teja S17 (75,000–100,000 SHU, ASTA 50–70), Sannam S4/334 (25,000–35,000 SHU, ASTA 40–50), Wrinkle 273 (25,000–30,000 SHU, ASTA 90–110) and the 341 variety (45,000–55,000 SHU, ASTA 70–80), in stem, stemless and wrinkled forms.',
+    },
+    {
+        question: 'What is the difference between Teja S17 and Sannam S4 chillies?',
+        answer:
+            'Teja S17 is the hotter variety at 75,000–100,000 SHU and is bought for pungency, typically for oleoresin extraction and hot sauces. Sannam S4/334 is milder at 25,000–35,000 SHU with ASTA colour 40–50 and is the general-purpose grade used for grinding and blending. Buyers wanting colour rather than heat usually choose Wrinkle 273 at ASTA 90–110.',
+    },
+    {
+        question: 'What are your quality specifications for dry red chilli?',
+        answer:
+            'Standard limits are moisture 12% maximum, foreign matter 1% maximum, loose seeds 2% maximum and broken or damaged 2% maximum. Aflatoxin is controlled to the importing country norms. Custom specifications are available on request.',
+    },
+    {
+        question: 'What is the minimum order quantity for red chillies?',
+        answer:
+            'One container is our standard minimum. A 20-ft container holds approximately 6–7 MT of whole dry red chilli and a 40-ft container approximately 13–14 MT.',
+    },
+    {
+        question: 'How are your red chillies packed?',
+        answer:
+            'We pack in jute bags of 5 kg, 10 kg and 25 kg, or PP bags of 5 kg, 10 kg, 25 kg and 50 kg for moisture resistance on long transits. Buyer-branded private-label packing is available.',
+    },
+    {
+        question: 'Which documents do you provide with a red chilli shipment?',
+        answer:
+            'Every shipment includes a phytosanitary certificate, certificate of origin and third-party lab reports, alongside the commercial invoice, packing list and bill of lading. Additional certificates required by the destination can be arranged.',
+    },
+    {
+        question: 'Where do you source your red chillies from?',
+        answer:
+            'We source from the Warangal market in Telangana and from the Guntur belt in Andhra Pradesh — the two largest dry red chilli trading centres in India.',
+    },
+];
 
 const RedChilli = () => {
     return (
         <div className="min-h-screen bg-gray-50">
             <SEO
-                title="Premium Indian Red Chillies"
-                description="Export quality Indian Red Chillies including Teja S17, Sannam S4, and Wrinkle 273. Sourced from Warangal and Guntur for global markets."
-                keywords="Indian Red Chilli export, Teja S17 chilli, Sannam S4 chilli, Guntur chilli, dry red chilli exporters India, Warangal chilli market"
+                title="Dry Red Chilli Exporter from India — Teja S17 & Sannam S4"
+                description="Indian dry red chilli exporter (HS Code 09042110). Teja S17, Sannam S4/334, Wrinkle 273 and 341 varieties in stem, stemless and wrinkled forms. Moisture 12% max, ASTA 40–110, sourced from Warangal and Guntur."
+                keywords="dry red chilli exporter India, Teja S17 chilli supplier, Sannam S4 chilli exporter, Wrinkle 273 chilli, Guntur chilli exporter, Warangal chilli market, red chilli HS code 09042110, stemless red chilli export"
                 url="/red-chilli"
+                image="/og-image.jpg"
             />
 
             <script type="application/ld+json">
+                {JSON.stringify(productSchema({
+                    path: '/red-chilli',
+                    name: 'Indian Dry Red Chilli (Teja S17, Sannam S4, Wrinkle 273, 341)',
+                    description:
+                        'Whole dry red chilli from Warangal and Guntur for export: Teja S17, Sannam S4/334, Wrinkle 273 and 341 varieties in stem, stemless and wrinkled forms. Moisture 12% max, foreign matter 1% max.',
+                    image: [redChilliHero, tejaS17, sannamS4, wrinkle273],
+                    hsCode: '09042110',
+                    material: 'Capsicum annuum',
+                    specs: [
+                        { name: 'Varieties', value: 'Teja S17, Sannam S4/334, Wrinkle 273, 341' },
+                        { name: 'Heat Range', value: '25,000–100,000 SHU' },
+                        { name: 'ASTA Colour', value: '40–110' },
+                        { name: 'Moisture', value: 'Max 12%' },
+                        { name: 'Foreign Matter', value: 'Max 1%' },
+                        { name: 'Loose Seeds', value: 'Max 2%' },
+                        { name: 'Broken / Damaged', value: 'Max 2%' },
+                        { name: 'Container Load', value: '20ft approx 6-7 MT; 40ft approx 13-14 MT' },
+                        { name: 'Origin', value: 'Warangal (Telangana) and Guntur (Andhra Pradesh)' },
+                    ],
+                }))}
+            </script>
+
+            {/* The four varieties as their own list, so a buyer searching a single
+                variety name can match an item rather than the whole page. */}
+            <script type="application/ld+json">
                 {JSON.stringify({
-                    "@context": "https://schema.org",
-                    "@type": "Product",
-                    "name": "Indian Red Chilli (Teja S17, Sannam S4)",
-                    "description": "Premium quality dry red chillies sourced from Guntur and Warangal, available in Teja S17, Sannam S4, and other varieties.",
-                    "image": [redChilliHero],
-                    "brand": {
-                        "@type": "Brand",
-                        "name": "Govindu Brothers"
-                    },
-                    "offers": {
-                        "@type": "AggregateOffer",
-                        "availability": "https://schema.org/InStock",
-                        "priceCurrency": "USD",
-                        "offerCount": "4"
-                    }
+                    '@context': 'https://schema.org',
+                    '@type': 'ItemList',
+                    '@id': `${SITE_URL}/red-chilli#varieties`,
+                    name: 'Indian dry red chilli varieties',
+                    numberOfItems: varieties.length,
+                    itemListElement: varieties.map((v, i) => ({
+                        '@type': 'Product',
+                        position: i + 1,
+                        name: v.name,
+                        image: abs(v.image),
+                        category: 'Dry red chilli',
+                        countryOfOrigin: { '@type': 'Country', name: 'IN' },
+                        brand: { '@id': ORG_ID },
+                        isSimilarTo: { '@id': `${SITE_URL}/red-chilli#product` },
+                        additionalProperty: [
+                            { '@type': 'PropertyValue', name: 'Heat', value: v.shu },
+                            { '@type': 'PropertyValue', name: 'ASTA Colour', value: v.asta },
+                            { '@type': 'PropertyValue', name: 'Form', value: v.form },
+                        ],
+                        offers: {
+                            '@type': 'Offer',
+                            availability: 'https://schema.org/InStock',
+                            seller: { '@id': ORG_ID },
+                            eligibleCustomerType: 'http://purl.org/goodrelations/v1#Business',
+                        },
+                    })),
                 })}
+            </script>
+
+            <script type="application/ld+json">
+                {JSON.stringify(faqPage(faqs, '/red-chilli'))}
+            </script>
+
+            <script type="application/ld+json">
+                {JSON.stringify(breadcrumb([
+                    { name: 'Products', path: '/products' },
+                    { name: 'Red Chillies', path: '/red-chilli' },
+                ]))}
             </script>
 
             {/* Hero Section */}
@@ -348,6 +444,26 @@ const RedChilli = () => {
                                 </div>
                             </div>
                         </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* FAQ — must stay visible: the FAQPage schema above mirrors it */}
+            <section className="py-20 bg-gray-50">
+                <div className="container mx-auto px-4 max-w-4xl">
+                    <div className="text-center mb-12">
+                        <div className="text-red-600 font-bold tracking-wider uppercase mb-2">Buyer Questions</div>
+                        <h2 className="text-4xl font-bold text-gray-900 mb-4 font-display">
+                            Red Chilli Export FAQs
+                        </h2>
+                    </div>
+                    <div className="space-y-6">
+                        {faqs.map((faq, i) => (
+                            <div key={i} className="bg-white rounded-xl p-6 shadow-sm border border-gray-100">
+                                <h3 className="text-lg font-bold text-gray-900 mb-2">{faq.question}</h3>
+                                <p className="text-gray-600">{faq.answer}</p>
+                            </div>
+                        ))}
                     </div>
                 </div>
             </section>

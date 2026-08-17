@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import SEO from './SEO';
+import { breadcrumb, collectionPage, ORG_ID } from '../utils/schemas';
 
 const SITE_URL = 'https://govindubrothers.com';
 
@@ -92,15 +93,59 @@ const ExportMarkets = () => {
                 url="/export-markets"
             />
 
+            {/* Each region modelled as a Service with an explicit areaServed.
+                This is the page that should surface for "Indian rice exporter
+                that meets EU MRLs" or "SFDA-compliant basmati supplier", so the
+                regional requirements need to be machine-readable, not just prose. */}
             <script type="application/ld+json">
                 {JSON.stringify({
                     '@context': 'https://schema.org',
-                    '@type': 'BreadcrumbList',
-                    itemListElement: [
-                        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
-                        { '@type': 'ListItem', position: 2, name: 'Export Markets', item: `${SITE_URL}/export-markets` },
-                    ],
+                    '@type': 'ItemList',
+                    '@id': `${SITE_URL}/export-markets#markets`,
+                    name: 'Export markets served',
+                    numberOfItems: markets.length,
+                    itemListElement: markets.map((m, i) => ({
+                        '@type': 'ListItem',
+                        position: i + 1,
+                        item: {
+                            '@type': 'Service',
+                            '@id': `${SITE_URL}/export-markets#${m.id}`,
+                            name: `Indian agricultural exports to ${m.region}`,
+                            description: `${m.headline}. ${m.summary}`,
+                            serviceType: 'Agricultural commodity export',
+                            provider: { '@id': ORG_ID },
+                            areaServed: { '@type': 'Place', name: m.region },
+                            url: `${SITE_URL}/export-markets`,
+                            hasOfferCatalog: {
+                                '@type': 'OfferCatalog',
+                                name: `Products supplied to ${m.region}`,
+                                itemListElement: m.products.map((p, j) => ({
+                                    '@type': 'Offer',
+                                    position: j + 1,
+                                    itemOffered: { '@type': 'Product', name: p },
+                                })),
+                            },
+                            additionalProperty: m.requirements.map((r) => ({
+                                '@type': 'PropertyValue',
+                                name: 'Import requirement',
+                                value: r,
+                            })),
+                        },
+                    })),
                 })}
+            </script>
+
+            <script type="application/ld+json">
+                {JSON.stringify(collectionPage({
+                    path: '/export-markets',
+                    name: 'Export Markets & Compliance Requirements',
+                    description:
+                        'Import requirements by region — FDA/FSVP for North America, EU and UK maximum residue limits, SFDA and Halal for the GCC, and pre-shipment inspection for West Africa — and how Govindu Brothers meets them.',
+                }))}
+            </script>
+
+            <script type="application/ld+json">
+                {JSON.stringify(breadcrumb([{ name: 'Export Markets', path: '/export-markets' }]))}
             </script>
 
             {/* Hero */}

@@ -15,7 +15,22 @@
 # Unknown paths get the prerendered 404 page (React NotFound).
 ErrorDocument 404 /404.html
 
+# ---------- Content types ----------
+# llms.txt must be served as readable plain text (UTF-8) or crawlers may skip it.
+<Files "llms.txt">
+  ForceType text/plain
+  Header set Content-Type "text/plain; charset=UTF-8"
+</Files>
+AddDefaultCharset UTF-8
+
 # ---------- Compression ----------
+# Brotli first where available (better ratio than gzip), deflate as fallback.
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/css text/plain text/xml
+  AddOutputFilterByType BROTLI_COMPRESS application/javascript application/json application/xml
+  AddOutputFilterByType BROTLI_COMPRESS image/svg+xml
+</IfModule>
+
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml
   AddOutputFilterByType DEFLATE application/javascript application/json application/xml

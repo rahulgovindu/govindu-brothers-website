@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/validate-data.js && vite build && node scripts/generate-sitemap.js && node scripts/prerender.js",
+    "build": "node scripts/validate-data.js && vite build && node scripts/generate-sitemap.js && node scripts/generate-llms-txt.js && node scripts/prerender.js",
     "validate": "node scripts/validate-data.js",
+    "indexnow": "node scripts/ping-indexnow.js",
     "lint": "eslint .",
     "optimize-images": "node scripts/optimize-images.js",
     "preview": "vite preview"

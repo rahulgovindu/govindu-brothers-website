@@ -3,6 +3,7 @@ import { Award, Target, Eye, Users } from 'lucide-react'
 import { Card, CardContent } from '@/components/ui/card'
 import rahulGovinduImg from '../assets/rahul-govindu.webp'
 import SEO from './SEO'
+import { breadcrumb, FOUNDER_ID, ORG_ID, SITE_URL, WEBSITE_ID } from '../utils/schemas'
 
 const About = () => {
   const certifications = [
@@ -40,27 +41,33 @@ const About = () => {
   return (
     <div className="py-16">
       <SEO
-        title="About Us"
-        description="Learn about Govindu Brothers Enterprises, a leading Indian agricultural exporter. Our mission is to empower farmers and deliver premium quality products globally."
-        keywords="About Govindu Brothers, Rahul Govindu, Indian exporter history, agricultural mission, company values, export certifications"
+        title="About — Indian Agricultural Exporter in Warangal, Telangana"
+        description="Govindu Brothers Enterprises is an APEDA-registered agricultural exporter in Warangal, Telangana, founded by Rahul Govindu. We source directly from farmers and ship rice and chilli worldwide."
+        keywords="About Govindu Brothers, Rahul Govindu founder, Indian exporter Warangal, Telangana agricultural exporter, company values, export certifications"
         url="/about"
       />
+
+      {/* AboutPage whose mainEntity is the Organization, with the founder's
+          Person node called out — this is the page answer engines land on when
+          asked "who are Govindu Brothers". */}
       <script type="application/ld+json">
         {JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          "itemListElement": [{
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://govindubrothers.com"
-          }, {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "About",
-            "item": "https://govindubrothers.com/about"
-          }]
+          "@type": "AboutPage",
+          "@id": `${SITE_URL}/about#page`,
+          "url": `${SITE_URL}/about`,
+          "name": "About Govindu Brothers Enterprises",
+          "description":
+            "Background, mission and leadership of Govindu Brothers Enterprises, an APEDA-registered Indian agricultural exporter based in Warangal, Telangana.",
+          "isPartOf": { "@id": WEBSITE_ID },
+          "mainEntity": { "@id": ORG_ID },
+          "about": [{ "@id": ORG_ID }, { "@id": FOUNDER_ID }],
+          "inLanguage": "en"
         })}
+      </script>
+
+      <script type="application/ld+json">
+        {JSON.stringify(breadcrumb([{ name: 'About', path: '/about' }]))}
       </script>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -13,7 +13,7 @@ import coconut from '../assets/coconut.jpg'
 import cavendishBanana from '../assets/cavendish_banana.jpg'
 
 import SEO from './SEO'
-import { organizationSchema } from '../utils/schemas'
+import { faqPage, SITE_URL, ORG_ID, WEBSITE_ID } from '../utils/schemas'
 
 const Home = () => {
   const slides = [
@@ -100,27 +100,51 @@ const Home = () => {
     'Align our practices with Sustainable Development Goals (SDGs)'
   ]
 
+  // Answer-engine oriented: each answer opens with the direct answer and states
+  // the specific figure, code or authority, so it can be quoted standalone.
+  // Every claim here must match the detail pages — do not add terms we cannot honour.
   const faqs = [
     {
-      question: "Why choose Govindu Brothers Enterprises for Indian exports?",
-      answer: "We ensure premium quality by sourcing directly from farmers, maintaining strict quality controls, and providing transparent, end-to-end logistics solutions."
+      question: "What does Govindu Brothers Enterprises export?",
+      answer: "Govindu Brothers Enterprises exports Indian basmati rice (HS 10063020), parboiled rice (HS 10063010), whole dry red chillies (HS 09042110) and chilli powder (HS 09042211). We also supply fresh fruits, vegetables, pulses and other spices on enquiry."
     },
     {
-      question: "What products do you export?",
-      answer: "we specialize in fresh fruits (Mangoes, Bananas, Grapes), vegetables, Indian spices, and other agricultural commodities."
+      question: "Where is Govindu Brothers Enterprises based?",
+      answer: "We are based in Warangal, Telangana, India — inside the Telangana chilli belt and close to the Guntur trade. Our registered address is 11-23-2142/1, Ekashila Nagar, Deshaipet Road, Warangal 506002."
     },
     {
-      question: "Do you have international quality certifications?",
-      answer: "Yes, we adhere to global standards including APEDA, FSSAI, and specific country import regulations to ensure compliance and quality."
+      question: "What is your minimum order quantity?",
+      answer: "One 20-ft FCL container is our standard minimum. That is roughly 18–20 MT for basmati rice, 12–14 MT for chilli powder and 6–7 MT for whole dry red chillies. Trial and mixed containers can be discussed."
+    },
+    {
+      question: "Which ports do you ship from and on what terms?",
+      answer: "We ship from Nhava Sheva (Mumbai), Mundra, Chennai and Kakinada on FOB, CFR or CIF terms. Payment is normally by irrevocable letter of credit at sight, or agreed advance and balance terms for established buyers."
+    },
+    {
+      question: "Which markets do you supply?",
+      answer: "We supply the GCC (Saudi Arabia, UAE, Kuwait, Qatar, Oman), West Africa (Benin, Côte d'Ivoire, Togo, Guinea), Sri Lanka, the European Union, the United Kingdom, the United States and Canada."
+    },
+    {
+      question: "Is Govindu Brothers Enterprises a registered exporter?",
+      answer: "Yes. We hold APEDA Registration-cum-Membership Certificate RCMC/APEDA/1947/2025-2026, FSSAI licence 13625999000512, Import Export Code ABCFG6280D and Udyam registration UDYAM-TS-31-0036072."
+    },
+    {
+      question: "Do you offer private-label or own-brand packing?",
+      answer: "Yes. We pack under the buyer's own brand, including destination-compliant labelling such as Arabic labels with Hijri and Gregorian dates for Gulf markets and French or Portuguese bags for West Africa."
+    },
+    {
+      question: "Do you provide lab testing and pre-shipment inspection?",
+      answer: "Yes. We arrange per-batch testing at accredited labs, including pesticide residue testing against EU and UK maximum residue limits, and can arrange pre-shipment inspection at the load port where the buyer or destination requires it."
     }
   ]
 
   return (
     <div className="min-h-screen">
       <SEO
-        title="Home"
-        description="Govindu Brothers Enterprises - Your trusted partner for premium Indian agricultural exports. Empowering farmers and enabling global trade with quality spices, fruits, and logistics."
-        keywords="Indian exports, agricultural products, spices export, fresh fruits export, Govindu Brothers, global trade, Indian farmers"
+        title="Indian Rice & Red Chilli Exporter"
+        description="APEDA-registered Indian agricultural exporter in Warangal, Telangana. Basmati and parboiled rice, whole dry red chillies and chilli powder shipped to the GCC, West Africa, the EU and North America."
+        keywords="Indian agricultural exporter, basmati rice exporter India, parboiled rice supplier, dry red chilli exporter, chilli powder exporter, APEDA registered exporter, Govindu Brothers"
+        url="/"
       />
 
       {/* Preload the LCP hero image so it starts downloading before JS renders it */}
@@ -128,25 +152,33 @@ const Home = () => {
         <link rel="preload" as="image" href={slides[0].image} fetchpriority="high" />
       </Helmet>
 
-      {/* JSON-LD Schema for Organization */}
+      {/* Organization / WebSite / Person are injected site-wide from index.html
+          (see vite.config.js) — this page only adds what is specific to it. */}
+
+      {/* WebPage node: marks the headline and intro as assistant-readable */}
       <script type="application/ld+json">
-        {JSON.stringify(organizationSchema)}
+        {JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'WebPage',
+          '@id': `${SITE_URL}/#webpage`,
+          url: `${SITE_URL}/`,
+          name: 'Govindu Brothers Enterprises — Indian Rice & Red Chilli Exporter',
+          description:
+            'APEDA-registered Indian agricultural exporter supplying basmati and parboiled rice, dry red chillies and chilli powder to global markets.',
+          isPartOf: { '@id': WEBSITE_ID },
+          about: { '@id': ORG_ID },
+          primaryImageOfPage: { '@id': `${SITE_URL}/#logo` },
+          inLanguage: 'en',
+          speakable: {
+            '@type': 'SpeakableSpecification',
+            cssSelector: ['h1', '.speakable-intro'],
+          },
+        })}
       </script>
 
       {/* JSON-LD Schema for FAQs */}
       <script type="application/ld+json">
-        {JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          "mainEntity": faqs.map(faq => ({
-            "@type": "Question",
-            "name": faq.question,
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": faq.answer
-            }
-          }))
-        })}
+        {JSON.stringify(faqPage(faqs, '/'))}
       </script>
 
       {/* Hero Section with Inline Image Slider */}
@@ -194,9 +226,10 @@ const Home = () => {
               <br />
               Enabling Global Trade
             </h1>
-            <p className="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">
-              Govindu Brothers Enterprises is committed to delivering high-quality Indian
-              agricultural and industrial products to global markets.
+            <p className="speakable-intro text-xl md:text-2xl mb-8 max-w-3xl mx-auto">
+              Govindu Brothers Enterprises is an APEDA-registered agricultural exporter
+              in Warangal, Telangana, shipping Indian basmati and parboiled rice, dry red
+              chillies and chilli powder to buyers worldwide.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <Button

@@ -1,4 +1,104 @@
+# robots.txt — govindubrothers.com
+#
+# Policy: this is a B2B export company that WANTS to be found, quoted and cited,
+# by both search engines and answer engines. Every crawler below is allowed
+# deliberately rather than by omission, so that a future host default or CDN
+# preset cannot quietly start blocking AI crawlers on our behalf.
+#
+# Only the server-side form handlers are disallowed: they are POST endpoints and
+# have nothing to index.
+
 User-agent: *
 Allow: /
+Disallow: /contact_form_handler.php
+Disallow: /newsletter_handler.php
 
+# ---------------------------------------------------------------------------
+# Search engines
+# ---------------------------------------------------------------------------
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: YandexBot
+Allow: /
+
+# ---------------------------------------------------------------------------
+# Answer engines / AI assistants (AEO)
+# Allowing these is what makes the site quotable in ChatGPT, Claude, Perplexity,
+# Google AI Overviews and Copilot answers.
+# ---------------------------------------------------------------------------
+
+# Google Gemini + AI Overviews grounding
+User-agent: Google-Extended
+Allow: /
+
+# OpenAI
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+# Anthropic
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+# Perplexity
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# Apple Intelligence / Siri
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Microsoft Copilot
+User-agent: BingPreview
+Allow: /
+
+# Meta AI
+User-agent: meta-externalagent
+Allow: /
+
+# Common Crawl — the underlying corpus for many models
+User-agent: CCBot
+Allow: /
+
+# Amazon, Cohere, ByteDance
+User-agent: Amazonbot
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+# ---------------------------------------------------------------------------
 Sitemap: https://govindubrothers.com/sitemap.xml

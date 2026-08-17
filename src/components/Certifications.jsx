@@ -3,6 +3,36 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Award, Shield, CheckCircle, FileText } from 'lucide-react'
 import SEO from './SEO'
+import { breadcrumb, credentials, faqPage, ORG_ID, SITE_URL } from '../utils/schemas'
+
+// Mirrors the visible FAQ section further down the page.
+const certFaqs = [
+  {
+    question: 'Is Govindu Brothers Enterprises an APEDA-registered exporter?',
+    answer:
+      'Yes. Govindu Brothers Enterprises holds APEDA Registration-cum-Membership Certificate RCMC/APEDA/1947/2025-2026, issued by the Agricultural and Processed Food Products Export Development Authority and valid until 20 July 2030.',
+  },
+  {
+    question: 'What is your FSSAI licence number?',
+    answer:
+      'Our FSSAI licence number is 13625999000512, issued by the Food Safety and Standards Authority of India and valid until 21 July 2026.',
+  },
+  {
+    question: 'What is your Import Export Code (IEC)?',
+    answer:
+      'Our Import Export Code, issued by the Directorate General of Foreign Trade, is ABCFG6280D. It is a permanent registration.',
+  },
+  {
+    question: 'What is your GST number?',
+    answer:
+      'Our GSTIN is 36ABCFG6280D1ZJ, registered in Telangana, India.',
+  },
+  {
+    question: 'Can you provide certificates for a shipment?',
+    answer:
+      'Yes. Alongside these company registrations we provide per-shipment documentation including phytosanitary certificates, certificates of origin, certificates of analysis and third-party lab reports. Pre-shipment inspection can be arranged at the load port where the buyer or destination requires it.',
+  },
+]
 
 // Import certification images
 import apedaRcmc from '../assets/APEDA_RCMC.webp'
@@ -11,64 +41,19 @@ import gst from '../assets/GST.webp'
 import iec from '../assets/IEC.webp'
 import msme from '../assets/MSME.webp'
 
+// Registration numbers and validity live in src/utils/schemas.js so the page,
+// the Organization's hasCredential list and llms.txt can never disagree.
+// This map only supplies the presentation bits.
+const presentation = {
+  'apeda-rcmc': { image: apedaRcmc, icon: <Award className="h-6 w-6" /> },
+  'fssai-license': { image: fssaiLicense, icon: <Shield className="h-6 w-6" /> },
+  'gst-certificate': { image: gst, icon: <FileText className="h-6 w-6" /> },
+  'iec-certificate': { image: iec, icon: <CheckCircle className="h-6 w-6" /> },
+  'msme-certificate': { image: msme, icon: <Award className="h-6 w-6" /> },
+}
+
 const Certifications = () => {
-  const certifications = [
-    {
-      id: 'apeda-rcmc',
-      title: 'APEDA Registration-cum-Membership Certificate',
-      description: 'Authorized by Agricultural and Processed Food Products Export Development Authority for export of agricultural products',
-      image: apedaRcmc,
-      authority: 'APEDA',
-      registrationNumber: 'RCMC/APEDA/1947/2025-2026',
-      validUpto: '20/07/2030',
-      category: 'Export Authorization',
-      icon: <Award className="h-6 w-6" />
-    },
-    {
-      id: 'fssai-license',
-      title: 'FSSAI License',
-      description: 'Food Safety and Standards Authority of India license for food business operations',
-      image: fssaiLicense,
-      authority: 'FSSAI',
-      registrationNumber: '13625999000512',
-      validUpto: '21/07/2026',
-      category: 'Food Safety',
-      icon: <Shield className="h-6 w-6" />
-    },
-    {
-      id: 'gst-certificate',
-      title: 'GST Registration Certificate',
-      description: 'Goods and Services Tax registration for business operations in India',
-      image: gst,
-      authority: 'Government of India',
-      registrationNumber: '36ABCFG6280D1ZJ',
-      validUpto: 'Not Applicable',
-      category: 'Tax Registration',
-      icon: <FileText className="h-6 w-6" />
-    },
-    {
-      id: 'iec-certificate',
-      title: 'Import Export Code (IEC)',
-      description: 'Mandatory registration for import and export business operations',
-      image: iec,
-      authority: 'DGFT',
-      registrationNumber: 'ABCFG6280D',
-      validUpto: 'Permanent',
-      category: 'Import Export',
-      icon: <CheckCircle className="h-6 w-6" />
-    },
-    {
-      id: 'msme-certificate',
-      title: 'MSME Registration Certificate',
-      description: 'Micro, Small and Medium Enterprises registration for business benefits',
-      image: msme,
-      authority: 'Ministry of MSME',
-      registrationNumber: 'UDYAM-TS-31-0036072',
-      validUpto: 'Permanent',
-      category: 'MSME Registration',
-      icon: <Award className="h-6 w-6" />
-    }
-  ]
+  const certifications = credentials.map((c) => ({ ...c, ...presentation[c.id] }))
 
   const getCategoryColor = (category) => {
     const colors = {
@@ -84,28 +69,51 @@ const Certifications = () => {
   return (
     <div className="min-h-screen py-16">
       <SEO
-        title="Certifications & Compliance"
-        description="Govindu Brothers Enterprises holds all necessary certifications including APEDA, FSSAI, GST, IEC, and MSME, ensuring full compliance with international export standards."
-        keywords="Govindu Brothers certifications, APEDA registered exporter, FSSAI license, IEC code India, agricultural export compliance, quality assurance"
+        title="Export Certifications — APEDA, FSSAI, IEC, GST & MSME"
+        description="Govindu Brothers Enterprises holds APEDA RCMC/APEDA/1947/2025-2026, FSSAI licence 13625999000512, Import Export Code ABCFG6280D, GSTIN 36ABCFG6280D1ZJ and Udyam registration UDYAM-TS-31-0036072. Registration numbers published in full."
+        keywords="Govindu Brothers certifications, APEDA registered exporter, APEDA RCMC number, FSSAI license number, IEC code India, agricultural export compliance, Udyam registration exporter"
         url="/certifications"
       />
 
+      {/* Each licence as an EducationalOccupationalCredential tied to the issuing
+          authority. Publishing verifiable registration numbers in machine-readable
+          form is the strongest trust signal an exporter can give a search or
+          answer engine. */}
       <script type="application/ld+json">
         {JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          "itemListElement": [{
+          "@type": "ItemList",
+          "@id": `${SITE_URL}/certifications#credentials`,
+          "name": "Regulatory registrations and licences",
+          "numberOfItems": credentials.length,
+          "itemListElement": credentials.map((c, i) => ({
             "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://govindubrothers.com"
-          }, {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Certifications",
-            "item": "https://govindubrothers.com/certifications"
-          }]
+            "position": i + 1,
+            "item": {
+              "@type": "EducationalOccupationalCredential",
+              "@id": `${SITE_URL}/certifications#${c.id}`,
+              "name": c.title,
+              "description": c.description,
+              "credentialCategory": c.category,
+              "identifier": c.registrationNumber,
+              "url": `${SITE_URL}/certifications`,
+              "about": { "@id": ORG_ID },
+              "recognizedBy": {
+                "@type": "GovernmentOrganization",
+                "name": c.authorityFullName,
+                "alternateName": c.authority
+              }
+            }
+          }))
         })}
+      </script>
+
+      <script type="application/ld+json">
+        {JSON.stringify(faqPage(certFaqs, '/certifications'))}
+      </script>
+
+      <script type="application/ld+json">
+        {JSON.stringify(breadcrumb([{ name: 'Certifications', path: '/certifications' }]))}
       </script>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -225,6 +233,21 @@ const Certifications = () => {
                 </p>
               </div>
             </div>
+          </div>
+        </div>
+
+        {/* FAQ — must stay visible: the FAQPage schema above mirrors it */}
+        <div className="mt-16 max-w-4xl mx-auto">
+          <h2 className="text-2xl font-bold text-brand-green mb-6 text-center">
+            Compliance FAQs
+          </h2>
+          <div className="space-y-4">
+            {certFaqs.map((faq, i) => (
+              <div key={i} className="bg-white rounded-lg p-6 border border-gray-100 shadow-sm">
+                <h3 className="font-bold text-gray-900 mb-2">{faq.question}</h3>
+                <p className="text-gray-600">{faq.answer}</p>
+              </div>
+            ))}
           </div>
         </div>
       </div>

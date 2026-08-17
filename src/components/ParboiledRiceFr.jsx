@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Badge } from '@/components/ui/badge';
 import SEO from './SEO';
 import parboiledRice from '../assets/parboiled_rice.jpg';
+import { ORG_ID, SITE_URL } from '../utils/schemas';
 
 const alternates = [
     { hrefLang: 'en', href: '/parboiled-rice' },
@@ -81,16 +82,63 @@ const ParboiledRiceFr = () => {
                 alternates={alternates}
             />
 
+            {/* Variante française du produit — sameAs la relie au nœud anglais */}
+            <script type="application/ld+json">
+                {JSON.stringify({
+                    '@context': 'https://schema.org',
+                    '@type': 'Product',
+                    '@id': `${SITE_URL}/fr/parboiled-rice#product`,
+                    name: 'Riz étuvé indien (IR64 5% et 25% brisures, Swarna, Sona Masoori)',
+                    description:
+                        "Riz étuvé indien à l'export : IR64 5% et 25% brisures, Swarna et Sona Masoori. Trié Sortex, expédié en conteneurs ou en vrac.",
+                    url: `${SITE_URL}/fr/parboiled-rice`,
+                    image: [`${SITE_URL}/og-image.jpg`],
+                    sku: '10063010',
+                    inLanguage: 'fr',
+                    sameAs: `${SITE_URL}/parboiled-rice`,
+                    brand: { '@id': ORG_ID },
+                    manufacturer: { '@id': ORG_ID },
+                    countryOfOrigin: { '@type': 'Country', name: 'IN' },
+                    additionalProperty: [
+                        { '@type': 'PropertyValue', name: 'Code SH', value: '10063010' },
+                        { '@type': 'PropertyValue', name: 'Brisures', value: '5% / 25%' },
+                        { '@type': 'PropertyValue', name: 'Humidité', value: '14% maximum' },
+                        { '@type': 'PropertyValue', name: 'Nettoyage', value: 'Trié par couleur Sortex' },
+                    ],
+                    offers: {
+                        '@type': 'Offer',
+                        url: `${SITE_URL}/fr/parboiled-rice`,
+                        availability: 'https://schema.org/InStock',
+                        priceCurrency: 'USD',
+                        seller: { '@id': ORG_ID },
+                        eligibleCustomerType: 'http://purl.org/goodrelations/v1#Business',
+                    },
+                })}
+            </script>
+
             <script type="application/ld+json">
                 {JSON.stringify({
                     '@context': 'https://schema.org',
                     '@type': 'FAQPage',
+                    '@id': `${SITE_URL}/fr/parboiled-rice#faq`,
                     inLanguage: 'fr',
                     mainEntity: faqs.map((faq) => ({
                         '@type': 'Question',
                         name: faq.question,
                         acceptedAnswer: { '@type': 'Answer', text: faq.answer },
                     })),
+                })}
+            </script>
+
+            <script type="application/ld+json">
+                {JSON.stringify({
+                    '@context': 'https://schema.org',
+                    '@type': 'BreadcrumbList',
+                    itemListElement: [
+                        { '@type': 'ListItem', position: 1, name: 'Accueil', item: SITE_URL },
+                        { '@type': 'ListItem', position: 2, name: 'Produits', item: `${SITE_URL}/products` },
+                        { '@type': 'ListItem', position: 3, name: 'Riz étuvé', item: `${SITE_URL}/fr/parboiled-rice` },
+                    ],
                 })}
             </script>
 

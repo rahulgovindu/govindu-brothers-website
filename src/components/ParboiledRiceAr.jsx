@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Badge } from '@/components/ui/badge';
 import SEO from './SEO';
 import parboiledRice from '../assets/parboiled_rice.jpg';
+import { ORG_ID, SITE_URL } from '../utils/schemas';
 
 const alternates = [
     { hrefLang: 'en', href: '/parboiled-rice' },
@@ -77,16 +78,63 @@ const ParboiledRiceAr = () => {
                 alternates={alternates}
             />
 
+            {/* Arabic variant of the product — sameAs links it to the English node */}
+            <script type="application/ld+json">
+                {JSON.stringify({
+                    '@context': 'https://schema.org',
+                    '@type': 'Product',
+                    '@id': `${SITE_URL}/ar/parboiled-rice#product`,
+                    name: 'أرز مسلوق هندي (IR64 كسر 5% و25%، سونا ماسوري)',
+                    description:
+                        'أرز مسلوق هندي للتصدير: IR64 كسر 5% و25%، سوارنا وسونا ماسوري. منظّف بفرز Sortex، شحن بالحاويات أو سائب.',
+                    url: `${SITE_URL}/ar/parboiled-rice`,
+                    image: [`${SITE_URL}/og-image.jpg`],
+                    sku: '10063010',
+                    inLanguage: 'ar',
+                    sameAs: `${SITE_URL}/parboiled-rice`,
+                    brand: { '@id': ORG_ID },
+                    manufacturer: { '@id': ORG_ID },
+                    countryOfOrigin: { '@type': 'Country', name: 'IN' },
+                    additionalProperty: [
+                        { '@type': 'PropertyValue', name: 'HS Code', value: '10063010' },
+                        { '@type': 'PropertyValue', name: 'نسبة الكسر', value: '5% / 25%' },
+                        { '@type': 'PropertyValue', name: 'الرطوبة', value: '14% كحد أقصى' },
+                        { '@type': 'PropertyValue', name: 'التنظيف', value: 'فرز لوني Sortex' },
+                    ],
+                    offers: {
+                        '@type': 'Offer',
+                        url: `${SITE_URL}/ar/parboiled-rice`,
+                        availability: 'https://schema.org/InStock',
+                        priceCurrency: 'USD',
+                        seller: { '@id': ORG_ID },
+                        eligibleCustomerType: 'http://purl.org/goodrelations/v1#Business',
+                    },
+                })}
+            </script>
+
             <script type="application/ld+json">
                 {JSON.stringify({
                     '@context': 'https://schema.org',
                     '@type': 'FAQPage',
+                    '@id': `${SITE_URL}/ar/parboiled-rice#faq`,
                     inLanguage: 'ar',
                     mainEntity: faqs.map((faq) => ({
                         '@type': 'Question',
                         name: faq.question,
                         acceptedAnswer: { '@type': 'Answer', text: faq.answer },
                     })),
+                })}
+            </script>
+
+            <script type="application/ld+json">
+                {JSON.stringify({
+                    '@context': 'https://schema.org',
+                    '@type': 'BreadcrumbList',
+                    itemListElement: [
+                        { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: SITE_URL },
+                        { '@type': 'ListItem', position: 2, name: 'المنتجات', item: `${SITE_URL}/products` },
+                        { '@type': 'ListItem', position: 3, name: 'أرز مسلوق', item: `${SITE_URL}/ar/parboiled-rice` },
+                    ],
                 })}
             </script>
 

@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import SEO from './SEO';
 import ComplianceSection from './ComplianceSection';
 import chilliHero from '../assets/red-chilli-hero.webp';
+import { breadcrumb, faqPage, productSchema } from '../utils/schemas';
 
 const SITE_URL = 'https://govindubrothers.com';
 
@@ -86,52 +87,40 @@ const ChilliPowder = () => {
     return (
         <div className="min-h-screen">
             <SEO
-                title="Chilli Powder Exporter from India — Teja, Sannam & High-Colour Grades"
+                title="Chilli Powder Exporter from India — Teja & Sannam"
                 description="Indian red chilli powder exporter (HS Code 09042211). Teja S17 hot powder, Sannam S4 medium, Kashmiri-style high-colour and custom SHU/ASTA blends. Aflatoxin tested, steam-sterilized options, 25kg bulk and private label."
                 keywords="chilli powder exporter India, red chilli powder supplier, Teja chilli powder, Sannam S4 powder, chilli powder HS code 09042211, high ASTA chilli powder, bulk chilli powder 25kg, steam sterilized chilli powder"
                 url="/chilli-powder"
             />
 
             <script type="application/ld+json">
-                {JSON.stringify({
-                    '@context': 'https://schema.org',
-                    '@type': 'Product',
+                {JSON.stringify(productSchema({
+                    path: '/chilli-powder',
                     name: 'Red Chilli Powder (Teja S17, Sannam S4, High-Colour, Custom Blends)',
-                    image: `${SITE_URL}/og-image.jpg`,
                     description:
                         'Indian red chilli powder for export: Teja S17 hot grade, Sannam S4 all-purpose, Kashmiri-style high-colour and custom SHU/ASTA blends. Aflatoxin tested with COA per shipment.',
-                    brand: { '@type': 'Brand', name: 'Govindu Brothers Enterprises' },
-                    additionalProperty: [
-                        { '@type': 'PropertyValue', name: 'HS Code', value: '09042211' },
-                        { '@type': 'PropertyValue', name: 'Heat Range', value: '5,000–100,000 SHU' },
-                        { '@type': 'PropertyValue', name: 'ASTA Colour', value: '60–160' },
-                        { '@type': 'PropertyValue', name: 'Moisture', value: 'Max 10%' },
+                    image: [chilliHero],
+                    hsCode: '09042211',
+                    material: 'Capsicum annuum',
+                    specs: [
+                        { name: 'Heat Range', value: '5,000–100,000 SHU' },
+                        { name: 'ASTA Colour', value: '60–160' },
+                        { name: 'Moisture', value: 'Max 10%' },
+                        { name: 'Grades', value: 'Hot, all-purpose, high-colour, custom blends' },
+                        { name: 'Container Load', value: '20ft approx 12-14 MT' },
                     ],
-                })}
+                }))}
             </script>
 
             <script type="application/ld+json">
-                {JSON.stringify({
-                    '@context': 'https://schema.org',
-                    '@type': 'FAQPage',
-                    mainEntity: faqs.map((faq) => ({
-                        '@type': 'Question',
-                        name: faq.question,
-                        acceptedAnswer: { '@type': 'Answer', text: faq.answer },
-                    })),
-                })}
+                {JSON.stringify(faqPage(faqs, '/chilli-powder'))}
             </script>
 
             <script type="application/ld+json">
-                {JSON.stringify({
-                    '@context': 'https://schema.org',
-                    '@type': 'BreadcrumbList',
-                    itemListElement: [
-                        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
-                        { '@type': 'ListItem', position: 2, name: 'Products', item: `${SITE_URL}/products` },
-                        { '@type': 'ListItem', position: 3, name: 'Chilli Powder', item: `${SITE_URL}/chilli-powder` },
-                    ],
-                })}
+                {JSON.stringify(breadcrumb([
+                    { name: 'Products', path: '/products' },
+                    { name: 'Chilli Powder', path: '/chilli-powder' },
+                ]))}
             </script>
 
             {/* Hero */}

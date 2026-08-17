@@ -7,10 +7,14 @@ import SEO from './SEO';
 const NotFound = () => {
     return (
         <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
+            {/* noindex: the 404 body is served for every unknown path, so letting
+                it be indexed would put an unbounded number of dead URLs in the
+                index under one duplicated title. */}
             <SEO
                 title="Page Not Found"
                 description="The page you are looking for does not exist."
                 url="/404"
+                noindex
             />
 
             <div className="max-w-md w-full text-center p-8 bg-white rounded-lg shadow-xl">

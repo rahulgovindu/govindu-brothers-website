@@ -2,6 +2,7 @@ import React from 'react';
 import { useParams, Navigate, Link } from 'react-router-dom';
 import { blogPosts } from '../data/blogPosts';
 import SEO from './SEO';
+import { articleSchema, breadcrumb } from '../utils/schemas';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, Calendar, User, Tag, Share2 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
@@ -22,55 +23,26 @@ const BlogPost = () => {
                 keywords={post.keywords}
                 url={`/blog/${post.id}`}
                 image={post.image}
+                type="article"
+                publishedTime={post.dateISO}
+                modifiedTime={post.dateModifiedISO || post.dateISO}
+                author="Rahul Govindu"
+                section={post.category}
             />
 
+            {/* BlogPosting with a Person author — see articleSchema in
+                src/utils/schemas.js. The by-line resolves to the founder's Person
+                node rather than to the company, which is what carries the
+                first-hand-experience signal. */}
             <script type="application/ld+json">
-                {JSON.stringify({
-                    "@context": "https://schema.org",
-                    "@type": "BlogPosting",
-                    "headline": post.title,
-                    "image": post.image
-                        ? `https://govindubrothers.com${post.image}`
-                        : "https://govindubrothers.com/og-image.jpg",
-                    "datePublished": post.dateISO, // YYYY-MM-DD
-                    "dateModified": post.dateISO,
-                    "author": {
-                        "@type": "Organization",
-                        "name": post.author
-                    },
-                    "publisher": {
-                        "@type": "Organization",
-                        "name": "Govindu Brothers Enterprises",
-                        "logo": {
-                            "@type": "ImageObject",
-                            "url": "https://govindubrothers.com/favicon.jpg"
-                        }
-                    },
-                    "description": post.summary
-                })}
+                {JSON.stringify(articleSchema(post))}
             </script>
 
             <script type="application/ld+json">
-                {JSON.stringify({
-                    "@context": "https://schema.org",
-                    "@type": "BreadcrumbList",
-                    "itemListElement": [{
-                        "@type": "ListItem",
-                        "position": 1,
-                        "name": "Home",
-                        "item": "https://govindubrothers.com"
-                    }, {
-                        "@type": "ListItem",
-                        "position": 2,
-                        "name": "Blog",
-                        "item": "https://govindubrothers.com/blog"
-                    }, {
-                        "@type": "ListItem",
-                        "position": 3,
-                        "name": post.title,
-                        "item": `https://govindubrothers.com/blog/${post.id}`
-                    }]
-                })}
+                {JSON.stringify(breadcrumb([
+                    { name: 'Blog', path: '/blog' },
+                    { name: post.title, path: `/blog/${post.id}` },
+                ]))}
             </script>
 
             <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -109,9 +81,47 @@ const BlogPost = () => {
                         />
                     </div>
 
+                    {/* Author bio — the visible counterpart to the Person node in
+                        the BlogPosting schema. */}
+                    <aside className="bg-white px-8 md:px-12 pb-10 border-t border-gray-100 pt-8">
+                        <div className="flex flex-col sm:flex-row gap-5 items-start">
+                            {/* 192px avatar (2x) rather than the full portrait:
+                                /rahul-govindu.webp is 1024x768 and stays reserved
+                                for the Person schema, where a large image helps. */}
+                            <img
+                                src="/rahul-govindu-avatar.webp"
+                                alt="Rahul Govindu, founder of Govindu Brothers Enterprises"
+                                width="96"
+                                height="96"
+                                loading="lazy"
+                                decoding="async"
+                                className="h-24 w-24 rounded-full object-cover flex-shrink-0"
+                            />
+                            <div>
+                                <h2 className="text-lg font-bold text-gray-900 mb-1">
+                                    About the author — Rahul Govindu
+                                </h2>
+                                <p className="text-gray-600 text-sm leading-relaxed">
+                                    Rahul is the founder of Govindu Brothers Enterprises, an
+                                    APEDA-registered agricultural exporter based in Warangal,
+                                    Telangana. He works the trade directly — sourcing in the
+                                    Warangal and Guntur chilli markets, and meeting importers and
+                                    foodstuff traders across the GCC, Sri Lanka and West Africa.
+                                    These notes are written from those visits, not from desk research.
+                                </p>
+                                <Link
+                                    to="/about"
+                                    className="inline-block mt-3 text-sm font-semibold text-brand-green hover:underline"
+                                >
+                                    More about Govindu Brothers →
+                                </Link>
+                            </div>
+                        </div>
+                    </aside>
+
                     <div className="bg-gray-50 px-8 py-6 border-t border-gray-100 flex justify-between items-center">
                         <div className="text-sm text-gray-500">
-                            Shared by Govindu Brothers Team
+                            Published {post.date}
                         </div>
                         <div className="flex gap-2">
                             <Button variant="outline" size="sm" onClick={async () => {

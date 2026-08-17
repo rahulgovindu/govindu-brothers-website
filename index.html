@@ -7,6 +7,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- Google Analytics is loaded by src/components/ConsentBanner.jsx after the visitor consents -->
   <title>Govindu Brothers Enterprises - Empowering Farmers | Enabling Global Trade</title>
+
+  <!-- Site-wide entity graph (Organization + WebSite + Person). The placeholder
+       below is replaced at build time by the injectSiteGraph plugin in
+       vite.config.js, sourced from src/utils/schemas.js. Page-level nodes
+       (Product, FAQPage, BlogPosting, BreadcrumbList) are emitted by their own
+       components and reference these by @id. -->
+  <script type="application/ld+json">__SITE_GRAPH__</script>
 </head>
 
 <body>

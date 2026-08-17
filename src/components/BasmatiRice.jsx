@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import SEO from './SEO';
 import ComplianceSection from './ComplianceSection';
 import basmatiRice from '../assets/basmati_rice.webp';
+import { breadcrumb, faqPage, productSchema } from '../utils/schemas';
 
 const SITE_URL = 'https://govindubrothers.com';
 
@@ -94,7 +95,7 @@ const BasmatiRice = () => {
     return (
         <div className="min-h-screen">
             <SEO
-                title="Basmati Rice Exporter from India — 1121 Steam, Golden Sella & Pusa"
+                title="Basmati Rice Exporter from India — 1121 Steam & Sella"
                 description="Premium basmati rice exporter from India (HS Code 10063020). 1121 Steam, Golden Sella, White Sella, Pusa and Traditional basmati. Aged 12-24 months, 8.35mm+ grains, private-label packing, worldwide shipping."
                 keywords="basmati rice exporter India, 1121 basmati rice supplier, golden sella basmati, 1121 steam basmati, basmati rice HS code 10063020, private label basmati rice, basmati rice bulk supplier"
                 url="/basmati-rice"
@@ -114,45 +115,34 @@ const BasmatiRice = () => {
             </div>
 
             <script type="application/ld+json">
-                {JSON.stringify({
-                    '@context': 'https://schema.org',
-                    '@type': 'Product',
+                {JSON.stringify(productSchema({
+                    path: '/basmati-rice',
                     name: 'Basmati Rice (1121 Steam, Sella, Pusa, Traditional)',
-                    image: `${SITE_URL}/og-image.jpg`,
                     description:
                         'Premium Indian basmati rice for export: 1121 Steam, Golden Sella, White Sella, Pusa and Traditional varieties. Aged 12-24 months, Sortex cleaned, lab tested.',
-                    brand: { '@type': 'Brand', name: 'Govindu Brothers Enterprises' },
-                    additionalProperty: [
-                        { '@type': 'PropertyValue', name: 'HS Code', value: '10063020' },
-                        { '@type': 'PropertyValue', name: 'Average Grain Length', value: '8.35 mm (1121)' },
-                        { '@type': 'PropertyValue', name: 'Moisture', value: 'Max 12.5%' },
-                        { '@type': 'PropertyValue', name: 'Ageing', value: '12-24 months' },
+                    image: [basmatiRice],
+                    hsCode: '10063020',
+                    material: 'Oryza sativa',
+                    specs: [
+                        { name: 'Average Grain Length', value: '8.35 mm (1121)' },
+                        { name: 'Moisture', value: 'Max 12.5%' },
+                        { name: 'Ageing', value: '12-24 months' },
+                        { name: 'Varieties', value: '1121 Steam, Golden Sella, White Sella, Pusa, Traditional' },
+                        { name: 'Cleaning', value: 'Sortex colour sorted' },
+                        { name: 'Container Load', value: '20ft FCL approx 18-20 MT' },
                     ],
-                })}
+                }))}
             </script>
 
             <script type="application/ld+json">
-                {JSON.stringify({
-                    '@context': 'https://schema.org',
-                    '@type': 'FAQPage',
-                    mainEntity: faqs.map((faq) => ({
-                        '@type': 'Question',
-                        name: faq.question,
-                        acceptedAnswer: { '@type': 'Answer', text: faq.answer },
-                    })),
-                })}
+                {JSON.stringify(faqPage(faqs, '/basmati-rice'))}
             </script>
 
             <script type="application/ld+json">
-                {JSON.stringify({
-                    '@context': 'https://schema.org',
-                    '@type': 'BreadcrumbList',
-                    itemListElement: [
-                        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
-                        { '@type': 'ListItem', position: 2, name: 'Products', item: `${SITE_URL}/products` },
-                        { '@type': 'ListItem', position: 3, name: 'Basmati Rice', item: `${SITE_URL}/basmati-rice` },
-                    ],
-                })}
+                {JSON.stringify(breadcrumb([
+                    { name: 'Products', path: '/products' },
+                    { name: 'Basmati Rice', path: '/basmati-rice' },
+                ]))}
             </script>
 
             {/* Hero */}

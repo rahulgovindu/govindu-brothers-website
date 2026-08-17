@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import SEO from './SEO';
 import ComplianceSection from './ComplianceSection';
 import parboiledRice from '../assets/parboiled_rice.jpg';
+import { breadcrumb, faqPage, productSchema } from '../utils/schemas';
 
 const SITE_URL = 'https://govindubrothers.com';
 
@@ -86,7 +87,7 @@ const ParboiledRice = () => {
     return (
         <div className="min-h-screen">
             <SEO
-                title="Parboiled Rice Exporter from India — IR64 5% & 25% Broken, Swarna"
+                title="Parboiled Rice Exporter from India — IR64 5% & 25%"
                 description="Indian parboiled rice exporter (HS Code 10063010). IR64 5% and 25% broken, Swarna parboiled and Sona Masoori. Sortex cleaned, container and bulk shipments to West Africa, Gulf and Asia. LC terms accepted."
                 keywords="parboiled rice exporter India, IR64 parboiled rice 5% broken, parboiled rice supplier West Africa, Swarna parboiled rice, rice HS code 10063010, sella rice bulk supplier, Sona Masoori exporter"
                 url="/parboiled-rice"
@@ -108,45 +109,33 @@ const ParboiledRice = () => {
             </div>
 
             <script type="application/ld+json">
-                {JSON.stringify({
-                    '@context': 'https://schema.org',
-                    '@type': 'Product',
+                {JSON.stringify(productSchema({
+                    path: '/parboiled-rice',
                     name: 'Parboiled Rice (IR64 5%/25% Broken, Swarna, Sona Masoori)',
-                    image: `${SITE_URL}/og-image.jpg`,
                     description:
                         'Indian parboiled rice for export: IR64 5% and 25% broken, Swarna parboiled and Sona Masoori. Sortex cleaned, lab tested, container and bulk shipments.',
-                    brand: { '@type': 'Brand', name: 'Govindu Brothers Enterprises' },
-                    additionalProperty: [
-                        { '@type': 'PropertyValue', name: 'HS Code', value: '10063010' },
-                        { '@type': 'PropertyValue', name: 'Broken', value: '5% / 25%' },
-                        { '@type': 'PropertyValue', name: 'Moisture', value: 'Max 14%' },
-                        { '@type': 'PropertyValue', name: 'Cleaning', value: 'Sortex colour sorted' },
+                    image: [parboiledRice],
+                    hsCode: '10063010',
+                    material: 'Oryza sativa',
+                    specs: [
+                        { name: 'Broken', value: '5% / 25%' },
+                        { name: 'Moisture', value: 'Max 14%' },
+                        { name: 'Cleaning', value: 'Sortex colour sorted' },
+                        { name: 'Varieties', value: 'IR64, Swarna parboiled, Sona Masoori' },
+                        { name: 'Load Ports', value: 'Kakinada, Chennai, Nhava Sheva' },
                     ],
-                })}
+                }))}
             </script>
 
             <script type="application/ld+json">
-                {JSON.stringify({
-                    '@context': 'https://schema.org',
-                    '@type': 'FAQPage',
-                    mainEntity: faqs.map((faq) => ({
-                        '@type': 'Question',
-                        name: faq.question,
-                        acceptedAnswer: { '@type': 'Answer', text: faq.answer },
-                    })),
-                })}
+                {JSON.stringify(faqPage(faqs, '/parboiled-rice'))}
             </script>
 
             <script type="application/ld+json">
-                {JSON.stringify({
-                    '@context': 'https://schema.org',
-                    '@type': 'BreadcrumbList',
-                    itemListElement: [
-                        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
-                        { '@type': 'ListItem', position: 2, name: 'Products', item: `${SITE_URL}/products` },
-                        { '@type': 'ListItem', position: 3, name: 'Parboiled Rice', item: `${SITE_URL}/parboiled-rice` },
-                    ],
-                })}
+                {JSON.stringify(breadcrumb([
+                    { name: 'Products', path: '/products' },
+                    { name: 'Parboiled Rice', path: '/parboiled-rice' },
+                ]))}
             </script>
 
             {/* Hero */}

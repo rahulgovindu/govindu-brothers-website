@@ -30,6 +30,9 @@ const Header = () => {
               <img
                 src={logo}
                 alt="Govindu Brothers Enterprises"
+                width="40"
+                height="40"
+                decoding="async"
                 className="h-10 w-10 rounded-full object-cover"
               />
               <div className="flex flex-col">

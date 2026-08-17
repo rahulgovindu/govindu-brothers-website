@@ -5,6 +5,7 @@ import { Calendar, User, ArrowRight } from 'lucide-react'
 import SEO from './SEO'
 import NewsletterForm from './NewsletterForm'
 import { blogPosts } from '../data/blogPosts'
+import { blogSchema, breadcrumb } from '../utils/schemas'
 
 const categoryColors = {
   'Milestones': 'bg-green-100 text-green-800',
@@ -25,11 +26,21 @@ const Blog = () => {
   return (
     <div className="min-h-screen py-16 bg-gray-50">
       <SEO
-        title="Blog & Industry Insights"
-        description="First-hand trade notes and market guides from Govindu Brothers: Gulfood Dubai, Pettah Market Colombo, our first container milestone, and expert insights on rice, chilli and mango exports from India."
+        title="Indian Export Trade Notes & Market Guides"
+        description="First-hand trade notes and market guides from Govindu Brothers: Gulfood Dubai, Pettah Market Colombo, our first container milestone, and practical import guidance on rice, chilli and mango exports from India."
         keywords="agricultural export blog, Red Chilli India, Gulfood Dubai, Pettah Market Colombo, Basmati Rice export, parboiled rice West Africa, Govindu Brothers blog"
         url="/blog"
       />
+
+      {/* Blog + ItemList of every post, plus breadcrumb. Gives answer engines a
+          single machine-readable index of the site's first-hand content. */}
+      <script type="application/ld+json">
+        {JSON.stringify(blogSchema(blogPosts))}
+      </script>
+
+      <script type="application/ld+json">
+        {JSON.stringify(breadcrumb([{ name: 'Blog', path: '/blog' }]))}
+      </script>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}

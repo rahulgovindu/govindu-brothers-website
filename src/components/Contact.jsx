@@ -7,6 +7,7 @@ import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { MapPin, Phone, Mail, Clock, Send, Building, User, Globe, CheckCircle, AlertCircle } from 'lucide-react'
 import SEO from './SEO'
+import { breadcrumb, faqPage, ORG_ID, SITE_URL, WEBSITE_ID } from '../utils/schemas'
 
 const Contact = () => {
   // Arriving from a product page (?product=Basmati%20Rice) pre-fills the enquiry
@@ -134,44 +135,37 @@ const Contact = () => {
   return (
     <div className="min-h-screen py-16">
       <SEO
-        title="Contact Us"
-        description="Get in touch with Govindu Brothers Enterprises for your agricultural export needs. Contact information for our Hyderabad and Warangal offices."
-        keywords="Contact Govindu Brothers, export enquiry, agricultural trade contact, bulk order quote, Hyderabad export company address"
+        title="Contact — Export Enquiries & Quotations"
+        description="Contact Govindu Brothers Enterprises for export enquiries and quotations. Warangal, Telangana, India. Email info@govindubrothers.com or WhatsApp +91-9346156892."
+        keywords="Contact Govindu Brothers, export enquiry India, agricultural trade contact, bulk order quote, rice exporter contact, chilli exporter contact"
         url="/contact"
       />
 
+      {/* ContactPage bound to the Organization's contact points, so an answer
+          engine asked "how do I contact them" resolves to the same phone and
+          email that appear on the page. */}
       <script type="application/ld+json">
         {JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          "itemListElement": [{
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://govindubrothers.com"
-          }, {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Contact",
-            "item": "https://govindubrothers.com/contact"
-          }]
+          "@type": "ContactPage",
+          "@id": `${SITE_URL}/contact#page`,
+          "url": `${SITE_URL}/contact`,
+          "name": "Contact Govindu Brothers Enterprises",
+          "description":
+            "Export enquiry and quotation contact details for Govindu Brothers Enterprises, Warangal, Telangana, India.",
+          "isPartOf": { "@id": WEBSITE_ID },
+          "about": { "@id": ORG_ID },
+          "mainEntity": { "@id": ORG_ID },
+          "inLanguage": "en"
         })}
       </script>
 
-      {/* FAQ Schema */}
       <script type="application/ld+json">
-        {JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          "mainEntity": faqs.map(faq => ({
-            "@type": "Question",
-            "name": faq.question,
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": faq.answer
-            }
-          }))
-        })}
+        {JSON.stringify(faqPage(faqs, '/contact'))}
+      </script>
+
+      <script type="application/ld+json">
+        {JSON.stringify(breadcrumb([{ name: 'Contact', path: '/contact' }]))}
       </script>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

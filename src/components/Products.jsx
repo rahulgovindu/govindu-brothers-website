@@ -3,6 +3,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import SEO from './SEO'
+import { abs, breadcrumb, collectionPage, ORG_ID, SITE_URL } from '../utils/schemas'
 
 // Import images (retained)
 import alphonsoMango from '../assets/alphonso_mango.jpg'
@@ -639,30 +640,49 @@ const Products = () => {
   return (
     <div className="min-h-screen bg-gray-50 py-12">
       <SEO
-        title="Our Products"
-        description="Explore Govindu Brothers Enterprises' wide range of premium agricultural products including fresh fruits, vegetables, rice, spices, and pulses sourced from India."
-        keywords="Indian spices, fresh fruits export, basmati rice export, turmeric powder, green cardamom, alphonso mango export, Govindu Brothers products"
+        title="Export Products — Indian Rice, Spices, Fruits & Pulses"
+        description="Full export catalogue from Govindu Brothers Enterprises: basmati and parboiled rice, dry red chillies and chilli powder, turmeric, cardamom, pulses, mangoes and fresh produce from India."
+        keywords="Indian spices exporter, fresh fruits export, basmati rice export, turmeric powder exporter, green cardamom, alphonso mango export, Indian pulses exporter, Govindu Brothers products"
         url="/products"
       />
 
-      {/* Product Schema JSON-LD */}
+      <script type="application/ld+json">
+        {JSON.stringify(collectionPage({
+          path: '/products',
+          name: 'Export Product Catalogue',
+          description:
+            'Indian agricultural commodities offered for export by Govindu Brothers Enterprises, across rice, spices, fresh produce and pulses.',
+        }))}
+      </script>
+
+      <script type="application/ld+json">
+        {JSON.stringify(breadcrumb([{ name: 'Products', path: '/products' }]))}
+      </script>
+
+      {/* Full catalogue as an ItemList. Images must be absolute — Vite rewrites
+          the imports to hashed /assets/... paths, which Google rejects as
+          relative when they appear inside JSON-LD. */}
       <script type="application/ld+json">
         {JSON.stringify({
           "@context": "https://schema.org",
           "@type": "ItemList",
+          "@id": `${SITE_URL}/products#itemlist`,
+          "name": "Export Product Catalogue",
+          "numberOfItems": getAllProducts().length,
           "itemListElement": getAllProducts().map((product, index) => ({
             "@type": "Product",
             "position": index + 1,
             "name": product.name,
             "description": product.description,
-            "image": [product.image],
-            "brand": {
-              "@type": "Brand",
-              "name": "Govindu Brothers"
-            },
+            "image": [abs(product.image)],
+            "countryOfOrigin": { "@type": "Country", "name": "IN" },
+            "brand": { "@id": ORG_ID },
             "offers": {
               "@type": "Offer",
-              "availability": "https://schema.org/InStock"
+              "availability": "https://schema.org/InStock",
+              "seller": { "@id": ORG_ID },
+              "businessFunction": "http://purl.org/goodrelations/v1#Sell",
+              "eligibleCustomerType": "http://purl.org/goodrelations/v1#Business"
             }
           }))
         })}
